@@ -25,7 +25,9 @@ reg [63:0] mem[0:31];
  generate if (LATCH) begin: lm
   genvar i;
   for(i=0;i<32;i=i+1) begin: word
-   always @* if (!clk && rst_n && wr && !busy && addr==i) mem[i]=cfg;
+   /* verilator lint_off LATCH */
+always @* if (!clk && rst_n && wr && !busy && addr==i) mem[i]=cfg;
+/* verilator lint_on LATCH */
   end
  end else begin: fm
   wire config_clk;
