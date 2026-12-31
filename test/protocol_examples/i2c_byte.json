@@ -1,0 +1,192 @@
+[
+  {
+    "op": "emit",
+    "next": 1,
+    "oe_mask": 3,
+    "oe": 1
+  },
+  {
+    "op": "od_msb",
+    "next": 2,
+    "ticks": 8,
+    "oe_mask": 2,
+    "oe": 2
+  },
+  {
+    "op": "emit",
+    "next": 3,
+    "oe_mask": 2
+  },
+  {
+    "op": "wait_high",
+    "next": 4,
+    "ticks": 8,
+    "pin": 1
+  },
+  {
+    "op": "od_msb",
+    "next": 5,
+    "ticks": 8,
+    "oe_mask": 2,
+    "oe": 2
+  },
+  {
+    "op": "emit",
+    "next": 6,
+    "oe_mask": 2
+  },
+  {
+    "op": "wait_high",
+    "next": 7,
+    "ticks": 8,
+    "pin": 1
+  },
+  {
+    "op": "od_msb",
+    "next": 8,
+    "ticks": 8,
+    "oe_mask": 2,
+    "oe": 2
+  },
+  {
+    "op": "emit",
+    "next": 9,
+    "oe_mask": 2
+  },
+  {
+    "op": "wait_high",
+    "next": 10,
+    "ticks": 8,
+    "pin": 1
+  },
+  {
+    "op": "od_msb",
+    "next": 11,
+    "ticks": 8,
+    "oe_mask": 2,
+    "oe": 2
+  },
+  {
+    "op": "emit",
+    "next": 12,
+    "oe_mask": 2
+  },
+  {
+    "op": "wait_high",
+    "next": 13,
+    "ticks": 8,
+    "pin": 1
+  },
+  {
+    "op": "od_msb",
+    "next": 14,
+    "ticks": 8,
+    "oe_mask": 2,
+    "oe": 2
+  },
+  {
+    "op": "emit",
+    "next": 15,
+    "oe_mask": 2
+  },
+  {
+    "op": "wait_high",
+    "next": 16,
+    "ticks": 8,
+    "pin": 1
+  },
+  {
+    "op": "od_msb",
+    "next": 17,
+    "ticks": 8,
+    "oe_mask": 2,
+    "oe": 2
+  },
+  {
+    "op": "emit",
+    "next": 18,
+    "oe_mask": 2
+  },
+  {
+    "op": "wait_high",
+    "next": 19,
+    "ticks": 8,
+    "pin": 1
+  },
+  {
+    "op": "od_msb",
+    "next": 20,
+    "ticks": 8,
+    "oe_mask": 2,
+    "oe": 2
+  },
+  {
+    "op": "emit",
+    "next": 21,
+    "oe_mask": 2
+  },
+  {
+    "op": "wait_high",
+    "next": 22,
+    "ticks": 8,
+    "pin": 1
+  },
+  {
+    "op": "od_msb",
+    "next": 23,
+    "ticks": 8,
+    "oe_mask": 2,
+    "oe": 2
+  },
+  {
+    "op": "emit",
+    "next": 24,
+    "oe_mask": 2
+  },
+  {
+    "op": "wait_high",
+    "next": 25,
+    "ticks": 8,
+    "pin": 1
+  },
+  {
+    "op": "emit",
+    "next": 26,
+    "oe_mask": 3,
+    "oe": 2,
+    "ticks": 8
+  },
+  {
+    "op": "emit",
+    "next": 27,
+    "oe_mask": 2
+  },
+  {
+    "op": "wait_high",
+    "next": 28,
+    "pin": 1,
+    "ticks": 8
+  },
+  {
+    "op": "rx_msb",
+    "next": 29,
+    "pin": 0
+  },
+  {
+    "op": "emit",
+    "next": 30,
+    "oe_mask": 3,
+    "oe": 3,
+    "ticks": 8
+  },
+  {
+    "op": "emit",
+    "next": 31,
+    "oe_mask": 2,
+    "ticks": 8
+  },
+  {
+    "op": "halt",
+    "oe_mask": 1
+  }
+]

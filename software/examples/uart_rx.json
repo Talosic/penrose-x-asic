@@ -1,0 +1,54 @@
+[
+  {
+    "op": "wait_low",
+    "next": 1,
+    "ticks": 8
+  },
+  {
+    "op": "rx_lsb",
+    "next": 2,
+    "ticks": 8
+  },
+  {
+    "op": "rx_lsb",
+    "next": 3,
+    "ticks": 8
+  },
+  {
+    "op": "rx_lsb",
+    "next": 4,
+    "ticks": 8
+  },
+  {
+    "op": "rx_lsb",
+    "next": 5,
+    "ticks": 8
+  },
+  {
+    "op": "rx_lsb",
+    "next": 6,
+    "ticks": 8
+  },
+  {
+    "op": "rx_lsb",
+    "next": 7,
+    "ticks": 8
+  },
+  {
+    "op": "rx_lsb",
+    "next": 8,
+    "ticks": 8
+  },
+  {
+    "op": "rx_lsb",
+    "next": 9,
+    "ticks": 8
+  },
+  {
+    "op": "wait_high",
+    "next": 10
+  },
+  {
+    "op": "halt"
+  }
+]
