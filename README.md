@@ -16,3 +16,28 @@ Current status: hardware revision `d5ceec4` passed Tiny Tapeout GDS generation, 
 ## Development and provenance
 
 See [Development and Provenance](docs/provenance.md).
+
+
+## Firmware-only flexibility demonstration
+
+Additional protocols were implemented using the
+existing descriptor instruction set without changing
+the ASIC RTL or physical configuration.
+
+| Capability | RTL | Gate-level |
+|---|---|---|
+| UART TX/RX | PASS | PASS |
+| SPI modes 0, 1, 2 and 3 | PASS | PASS |
+| I2C ACK and clock stretching | PASS | PASS |
+| PS/2-style byte reception | PASS | PASS |
+| External-event-driven branching | PASS | PASS |
+| Reset and fault recovery | PASS | PASS |
+
+All eight combined cocotb test suites passed
+at both RTL and gate level.
+
+The PS/2 demonstration captures data bytes but
+does not validate parity or full protocol compliance.
+
+Physical hardware revision remains d5ceec4.
+

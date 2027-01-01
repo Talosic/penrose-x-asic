@@ -229,3 +229,28 @@ AI tools assisted with RTL and host-interface development, test and script const
 The immediate next step would be to test a fabricated part, characterize current across controlled protocol activity levels and compare it against equivalent programmable-I/O implementations, including host energy and wake latency. I would also expand the verification suite to address invalid programs, additional protocol modes and more adversarial timing conditions.
 
 The broader hypothesis remains that hardware can be designed around useful events instead of unconditional switching. PENROSE-X is a small, concrete test of that idea: a programmable engine with a complete RTL-to-GDS implementation and documented verification, not a claim that one architecture is universally more efficient than every other chip.
+
+
+## Firmware-only flexibility demonstration
+
+Additional protocols were implemented using the
+existing descriptor instruction set without changing
+the ASIC RTL or physical configuration.
+
+| Capability | RTL | Gate-level |
+|---|---|---|
+| UART TX/RX | PASS | PASS |
+| SPI modes 0, 1, 2 and 3 | PASS | PASS |
+| I2C ACK and clock stretching | PASS | PASS |
+| PS/2-style byte reception | PASS | PASS |
+| External-event-driven branching | PASS | PASS |
+| Reset and fault recovery | PASS | PASS |
+
+All eight combined cocotb test suites passed
+at both RTL and gate level.
+
+The PS/2 demonstration captures data bytes but
+does not validate parity or full protocol compliance.
+
+Physical hardware revision remains d5ceec4.
+

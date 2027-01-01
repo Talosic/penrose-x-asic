@@ -1,0 +1,35 @@
+[
+  {
+    "op": "emit",
+    "gpio": 0,
+    "gpio_mask": 3,
+    "oe": 3,
+    "oe_mask": 255,
+    "next": 1
+  },
+  {
+    "op": "wait_high",
+    "pin": 7,
+    "next": 2
+  },
+  {
+    "op": "branch_high",
+    "pin": 6,
+    "next": 4
+  },
+  {
+    "op": "emit",
+    "gpio": 1,
+    "gpio_mask": 3,
+    "next": 5
+  },
+  {
+    "op": "emit",
+    "gpio": 2,
+    "gpio_mask": 3,
+    "next": 5
+  },
+  {
+    "op": "halt"
+  }
+]

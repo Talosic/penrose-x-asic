@@ -1,0 +1,161 @@
+[
+  {
+    "op": "emit",
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 1
+  },
+  {
+    "op": "wait_low",
+    "pin": 1,
+    "next": 2
+  },
+  {
+    "op": "wait_high",
+    "pin": 1,
+    "next": 3
+  },
+  {
+    "op": "wait_low",
+    "pin": 1,
+    "next": 4
+  },
+  {
+    "op": "rx_lsb",
+    "pin": 0,
+    "next": 5
+  },
+  {
+    "op": "wait_high",
+    "pin": 1,
+    "next": 6
+  },
+  {
+    "op": "wait_low",
+    "pin": 1,
+    "next": 7
+  },
+  {
+    "op": "rx_lsb",
+    "pin": 0,
+    "next": 8
+  },
+  {
+    "op": "wait_high",
+    "pin": 1,
+    "next": 9
+  },
+  {
+    "op": "wait_low",
+    "pin": 1,
+    "next": 10
+  },
+  {
+    "op": "rx_lsb",
+    "pin": 0,
+    "next": 11
+  },
+  {
+    "op": "wait_high",
+    "pin": 1,
+    "next": 12
+  },
+  {
+    "op": "wait_low",
+    "pin": 1,
+    "next": 13
+  },
+  {
+    "op": "rx_lsb",
+    "pin": 0,
+    "next": 14
+  },
+  {
+    "op": "wait_high",
+    "pin": 1,
+    "next": 15
+  },
+  {
+    "op": "wait_low",
+    "pin": 1,
+    "next": 16
+  },
+  {
+    "op": "rx_lsb",
+    "pin": 0,
+    "next": 17
+  },
+  {
+    "op": "wait_high",
+    "pin": 1,
+    "next": 18
+  },
+  {
+    "op": "wait_low",
+    "pin": 1,
+    "next": 19
+  },
+  {
+    "op": "rx_lsb",
+    "pin": 0,
+    "next": 20
+  },
+  {
+    "op": "wait_high",
+    "pin": 1,
+    "next": 21
+  },
+  {
+    "op": "wait_low",
+    "pin": 1,
+    "next": 22
+  },
+  {
+    "op": "rx_lsb",
+    "pin": 0,
+    "next": 23
+  },
+  {
+    "op": "wait_high",
+    "pin": 1,
+    "next": 24
+  },
+  {
+    "op": "wait_low",
+    "pin": 1,
+    "next": 25
+  },
+  {
+    "op": "rx_lsb",
+    "pin": 0,
+    "next": 26
+  },
+  {
+    "op": "wait_high",
+    "pin": 1,
+    "next": 27
+  },
+  {
+    "op": "wait_low",
+    "pin": 1,
+    "next": 28
+  },
+  {
+    "op": "wait_high",
+    "pin": 1,
+    "next": 29
+  },
+  {
+    "op": "wait_low",
+    "pin": 1,
+    "next": 30
+  },
+  {
+    "op": "wait_high",
+    "pin": 1,
+    "next": 31
+  },
+  {
+    "op": "halt"
+  }
+]
