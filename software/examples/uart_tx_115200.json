@@ -1,0 +1,78 @@
+[
+  {
+    "op": "emit",
+    "gpio": 1,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 255,
+    "ticks": 434,
+    "next": 1
+  },
+  {
+    "op": "emit",
+    "next": 2,
+    "ticks": 434,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 255
+  },
+  {
+    "op": "tx_lsb",
+    "next": 3,
+    "ticks": 434,
+    "pin": 0
+  },
+  {
+    "op": "tx_lsb",
+    "next": 4,
+    "ticks": 434,
+    "pin": 0
+  },
+  {
+    "op": "tx_lsb",
+    "next": 5,
+    "ticks": 434,
+    "pin": 0
+  },
+  {
+    "op": "tx_lsb",
+    "next": 6,
+    "ticks": 434,
+    "pin": 0
+  },
+  {
+    "op": "tx_lsb",
+    "next": 7,
+    "ticks": 434,
+    "pin": 0
+  },
+  {
+    "op": "tx_lsb",
+    "next": 8,
+    "ticks": 434,
+    "pin": 0
+  },
+  {
+    "op": "tx_lsb",
+    "next": 9,
+    "ticks": 434,
+    "pin": 0
+  },
+  {
+    "op": "tx_lsb",
+    "next": 10,
+    "ticks": 434,
+    "pin": 0
+  },
+  {
+    "op": "emit",
+    "next": 11,
+    "ticks": 434,
+    "gpio": 1,
+    "gpio_mask": 1
+  },
+  {
+    "op": "halt"
+  }
+]

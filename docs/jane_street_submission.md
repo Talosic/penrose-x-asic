@@ -12,7 +12,7 @@ I wanted to investigate a simple question: why should digital hardware continue 
 
 PENROSE-X is my attempt to make those timed events programmable while reducing unnecessary activation. Rather than building separate UART, SPI and I²C peripherals, the chip accepts short programs made of timing descriptors. Each descriptor tells the same execution engine what to change, when to advance, and whether to wait for an input.
 
-I developed and evaluated several alternative storage and execution architectures before selecting the full-capacity implementation for this submission. It uses latch-based program storage and separate gated clocks for the controller and timer. The final design targets IHP's 130 nm SG13CMOS5L process and has passed the Tiny Tapeout physical build, precheck and gate-level simulation at the submitted revision.
+I developed and evaluated several alternative storage and execution architectures before selecting the full-capacity implementation for this submission. It uses latch-based program storage and separate gated clocks for the controller and timer. The final design targets IHP's 130 nm SG13CMOS5L process and has passed the Tiny Tapeout physical build, precheck and gate-level simulation at the verified hardware revision `d5ceec4`.
 
 ## Architecture
 
@@ -118,11 +118,17 @@ The assembler produces command records, not a board-specific flashing applicatio
 | UART RX | 11 | Wait for start and receive an eight-bit byte; four patterns | [uart_rx.json](../software/examples/uart_rx.json) |
 | SPI mode 0 | 18 | Byte transfer with clock, chip-select and received data | [spi0.json](../software/examples/spi0.json) |
 | SPI mode 3 | 18 | Alternate idle polarity/edge sequence; byte transfer | [spi3.json](../software/examples/spi3.json) |
+| SPI modes 1 / 2 | 18 / 26 | Additional clock-phase variants, 64 full-duplex byte exchanges | [spi1.json](../software/examples/spi1.json), [spi2.json](../software/examples/spi2.json) |
+| PS/2-style RX | 32 | Receive byte using externally driven clock and data | [ps2_rx_byte.json](../software/examples/ps2_rx_byte.json) |
+| JTAG TAP reset / DR scan | 14 / 28 | TAP reset from all modeled states, selected 8-bit DR scan | [jtag_reset.json](../software/examples/jtag_reset.json), [jtag_dr8.json](../software/examples/jtag_dr8.json) |
+| 1-Wire initialization | 4 | 500 µs reset and presence sample | [onewire_presence.json](../software/examples/onewire_presence.json) |
+| UART TX nominal 115200 baud | 12 | Full 434-cycle bit periods, four 8N1 patterns | [uart_tx_115200.json](../software/examples/uart_tx_115200.json) |
+| Custom input-selected branch | 6 | External event, conditional output and wait intervals | [event_branch.json](../software/examples/event_branch.json) |
 | I²C byte transfer | 32 | Open-drain byte transfer, ACK, clock stretching and release of the lines | [i2c_byte.json](../software/examples/i2c_byte.json) |
 
 The same core executes every program. In particular, the I²C example combines open-drain shifting, release of SCL and a conditional wait for the sampled clock to rise. It does not require dedicated I²C controller hardware. During development, the first integrated I²C test found only eight clock pulses rather than nine. Adjusting the firmware's ACK/STOP timing for synchronized input latency corrected the behavior without changing the core or wrapper. That was a useful practical demonstration of why the programmable approach matters.
 
-The provided examples are byte-level demonstrations at abbreviated simulation bit periods, not full protocol-compliance suites. UART RX does not implement oversampling or framing-error detection, SPI testing covers modes 0 and 3, and the I²C test does not establish complete address, arbitration, repeated-start, NACK or STOP compliance. External I²C pull-ups and appropriate voltage compatibility are required. Additional protocols may be representable by the ISA, but are not claimed as verified.
+The initial examples used abbreviated simulation bit periods; later demonstrations include nominal 115200-baud UART TX and realistic 1-Wire reset/presence timing. The programs are not full protocol-compliance suites. UART RX lacks oversampling and framing-error detection; I²C does not establish complete addressing, arbitration, repeated-start, NACK or STOP compliance. PS/2 checks byte capture, not parity/framing validation. JTAG models a previously selected eight-bit data register, not instruction-register selection or physical targets. 1-Wire checks initialization and presence detection on an ideal wired-AND bus, not ROM commands, CRC or analog effects. External pull-ups and proper voltage compatibility are required for open-drain interfaces. See [firmware extension](firmware_extension.md) and [stretch protocols](stretch_protocols.md) for the new programs and limitations.
 
 ## Verification approach
 
@@ -131,7 +137,7 @@ I used several levels of verification rather than relying on a single successful
 1. Earlier research iterations compared architectural variants against common reference behavior under seeded, pattern-based workloads.
 2. Protocol-derived reference traces and mapped-cell tests examined the programmable-engine design before the submission wrapper was finalized.
 3. The final integrated cocotb tests drive the actual 24-pin wrapper and check observable protocol behavior, received data, completion and fault status.
-4. The same four test suites were run on the final gate-level implementation by the official Tiny Tapeout flow.
+4. The original four suites passed RTL and the official gate-level flow. The expanded eleven suites were subsequently run locally against unchanged RTL and the archived mapped netlist.
 
 To reproduce the RTL tests with Icarus Verilog and the provided Python dependencies:
 
@@ -139,13 +145,12 @@ To reproduce the RTL tests with Icarus Verilog and the provided Python dependenc
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r test/requirements.txt
-cd test
-make
+bash test/run_all_protocols.sh
 ```
 
 The [testbench](../test/test.py) tests UART TX/RX using four patterns each, SPI using three TX/RX pairs in each mode, and I²C using three transmit patterns with modeled clock stretching and ACK. It checks the actual bit sequence, receive values, output enables and completion where applicable. Gate-level simulation uses the official PDK cell models and mapped netlist through the Tiny Tapeout workflow; see the [test Makefile](../test/Makefile).
 
-| Final integrated result | RTL | Gate level |
+| Original integrated result | RTL | Gate level |
 |---|---|---|
 | UART TX | PASS | PASS |
 | UART RX | PASS | PASS |
@@ -153,7 +158,11 @@ The [testbench](../test/test.py) tests UART TX/RX using four patterns each, SPI 
 | I²C byte, ACK and stretch | PASS | PASS |
 | Errors / failures / skipped | 0 / 0 / 0 | 0 / 0 / 0 |
 
-Both archived suites report about 343,580 ns of simulation. Evidence: [RTL results](verification/rtl_results.xml), [gate-level results](verification/physical/gatelevel_results.xml), [official workflow run](https://github.com/Talosic/penrose-x-asic/actions/runs/53021489254). These checks are not a formal proof of equivalence, an exhaustive ISA test, or silicon characterization.
+The original archived suites report about 343,580 ns of simulation. Evidence: [RTL results](verification/rtl_results.xml), [gate-level results](verification/physical/gatelevel_results.xml), [official workflow run](https://github.com/Talosic/penrose-x-asic/actions/runs/53021489254). These checks are not a formal proof of equivalence, an exhaustive ISA test, or silicon characterization.
+
+### Firmware-only extensibility: expanded verification
+
+After the original physical milestone, new protocols were implemented purely through descriptor programs. All eleven combined suites passed both RTL and functional gate-level regression locally, with reported simulation duration 6,485,160.01 ns per run. No changes to `src/` or `info.yaml` were needed. The extension includes 64 SPI mode 1/2 exchanges, 16 PS/2-style receive frames, six externally selected branch scenarios, reset/fault recovery, 16 JTAG TAP starting-state resets, four JTAG eight-bit data-register scans, five 1-Wire presence scenarios, and four UART TX frames at nominal 115200 baud. See [expanded RTL XML](verification/stretch/rtl_results.xml), [expanded gate-level XML](verification/stretch/gatelevel_results.xml) and [reproduction launcher](../test/run_all_protocols.sh). These are functional simulations using the existing hardware, not additional physical sign-off or fabricated-silicon measurements.
 
 ## What the energy experiments showed
 
@@ -229,28 +238,3 @@ AI tools assisted with RTL and host-interface development, test and script const
 The immediate next step would be to test a fabricated part, characterize current across controlled protocol activity levels and compare it against equivalent programmable-I/O implementations, including host energy and wake latency. I would also expand the verification suite to address invalid programs, additional protocol modes and more adversarial timing conditions.
 
 The broader hypothesis remains that hardware can be designed around useful events instead of unconditional switching. PENROSE-X is a small, concrete test of that idea: a programmable engine with a complete RTL-to-GDS implementation and documented verification, not a claim that one architecture is universally more efficient than every other chip.
-
-
-## Firmware-only flexibility demonstration
-
-Additional protocols were implemented using the
-existing descriptor instruction set without changing
-the ASIC RTL or physical configuration.
-
-| Capability | RTL | Gate-level |
-|---|---|---|
-| UART TX/RX | PASS | PASS |
-| SPI modes 0, 1, 2 and 3 | PASS | PASS |
-| I2C ACK and clock stretching | PASS | PASS |
-| PS/2-style byte reception | PASS | PASS |
-| External-event-driven branching | PASS | PASS |
-| Reset and fault recovery | PASS | PASS |
-
-All eight combined cocotb test suites passed
-at both RTL and gate level.
-
-The PS/2 demonstration captures data bytes but
-does not validate parity or full protocol compliance.
-
-Physical hardware revision remains d5ceec4.
-

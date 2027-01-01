@@ -1,0 +1,27 @@
+[
+  {
+    "op": "emit",
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 255,
+    "ticks": 25000,
+    "next": 1
+  },
+  {
+    "op": "emit",
+    "oe": 0,
+    "oe_mask": 1,
+    "ticks": 3500,
+    "next": 2
+  },
+  {
+    "op": "rx_lsb",
+    "pin": 0,
+    "ticks": 20500,
+    "next": 3
+  },
+  {
+    "op": "halt"
+  }
+]
