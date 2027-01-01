@@ -1,0 +1,3 @@
+Corpus/reference only: 64 programs, 256 cases
+Expected executed operations: {'branch_high': 456, 'branch_rx': 281, 'emit': 568, 'halt': 256, 'od_lsb': 414, 'od_msb': 423, 'rx_lsb': 403, 'rx_msb': 415, 'tx_lsb': 350, 'tx_msb': 372}
+This is NOT an RTL or gate-level result.
