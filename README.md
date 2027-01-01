@@ -94,3 +94,18 @@ The final implementation has a reported standard-cell area of 0.133812 mm² with
 ## Development and license
 
 Created and led by Pranav Maheshwaran. Intermediate experiments, scripts, logs and data were retained locally. See [provenance](docs/provenance.md) for development history and AI-assisted work, and [LICENSE](LICENSE) for licensing.
+
+## Generated-program verification
+
+PENROSE-X was additionally validated against a software
+reference model using 64 generated firmware programs,
+256 execution cases per implementation, and 46,732
+combined pin-cycle comparisons across RTL and mapped
+gate-level simulation.
+
+All 28 cumulative test-suite executions passed.
+
+- [Verification methodology and results](docs/final_challenge.md)
+- [Archived evidence](docs/verification/final_challenge/)
+
+No hardware RTL changes were required.
