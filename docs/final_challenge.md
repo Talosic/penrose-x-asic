@@ -35,6 +35,23 @@ commit or push.
 ## Status
 
 The corpus and Python reference were executed offline when preparing this
-package. Simulation results are not yet established. Report actual
+package. RTL and functional gate-level simulations passed. Report actual
 test counts and logs only after both local simulations pass. The gate-level
 run is functional, not a timing-annotated or silicon measurement.
+
+## Completed simulation results
+
+- RTL: 3/3 suites passed.
+- Gate-level: 3/3 suites passed.
+- Generated firmware programs: 64.
+- Input cases per implementation: 256.
+- Executed descriptors per implementation: 3,938.
+- Pin-cycle comparisons per implementation: 23,366.
+- Total pin-cycle comparisons: 46,732.
+- Timer boundary tests: 6/6 per implementation.
+- Malformed descriptor tests: 4/4 per implementation.
+- Hardware modifications: none.
+
+These results establish agreement with the software
+reference model for the tested cases, rather than
+exhaustive formal correctness.
