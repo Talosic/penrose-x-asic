@@ -1,0 +1,115 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test,test_extension,test_protocol_stretch,test_final_challenge,test_protocol_frontier,test_adaptive_compiler,test_graph_optimizer,test_unseen_protocols COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/study/PENROSE-X/.venv/bin/python3.14
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798854352
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.uart_transmit (1/25)
+ 28880.00ns INFO     cocotb.regression                  test.uart_transmit passed
+ 28880.00ns INFO     cocotb.regression                  running test.uart_receive (2/25)
+ 58700.00ns INFO     cocotb.regression                  test.uart_receive passed
+ 58700.00ns INFO     cocotb.regression                  running test.spi_modes (3/25)
+146180.00ns INFO     cocotb.regression                  test.spi_modes passed
+146180.00ns INFO     cocotb.regression                  running test.i2c_byte_ack_and_stretch (4/25)
+343580.00ns INFO     cocotb.regression                  test.i2c_byte_ack_and_stretch passed
+343580.00ns INFO     cocotb.regression                  running test_extension.additional_spi_modes (5/25)
+761780.00ns INFO     cocotb.tb                          64 SPI mode 1/2 byte exchanges; 4 program loads
+761780.00ns INFO     cocotb.regression                  test_extension.additional_spi_modes passed
+761780.00ns INFO     cocotb.regression                  running test_extension.ps2_receive_byte (6/25)
+946220.01ns INFO     cocotb.tb                          16 PS/2-style receive frames; byte capture only, not parity validation
+946220.01ns INFO     cocotb.regression                  test_extension.ps2_receive_byte passed
+946220.01ns INFO     cocotb.regression                  running test_extension.event_selected_control (7/25)
+1004900.01ns INFO     cocotb.tb                          6 externally selected branch outcomes across three wait intervals
+1004900.01ns INFO     cocotb.regression                  test_extension.event_selected_control passed
+1004900.01ns INFO     cocotb.regression                  running test_extension.reset_during_wait_and_unloaded_fault (8/25)
+1029880.01ns INFO     cocotb.tb                          Reset during stalled execution, unloaded-descriptor fault, recovery
+1029880.01ns INFO     cocotb.regression                  test_extension.reset_during_wait_and_unloaded_fault passed
+1029880.01ns INFO     cocotb.regression                  running test_protocol_stretch.jtag_tap_reset_and_scan (9/25)
+1168360.01ns INFO     cocotb.tb                          16 TAP starting-state reset checks; 4 eight-bit DR scans
+1168360.01ns INFO     cocotb.regression                  test_protocol_stretch.jtag_tap_reset_and_scan passed
+1168360.01ns INFO     cocotb.regression                  running test_protocol_stretch.onewire_reset_presence (10/25)
+6078880.01ns INFO     cocotb.tb                          5 1-Wire reset/presence scenarios; 500 us reset; 480 us receive window
+6078880.01ns INFO     cocotb.regression                  test_protocol_stretch.onewire_reset_presence passed
+6078880.01ns INFO     cocotb.regression                  running test_protocol_stretch.uart_tx_nominal_115200 (11/25)
+6485160.01ns INFO     cocotb.tb                          4 UART 8N1 frames at nominal 115200 baud; full bit periods checked
+6485160.01ns INFO     cocotb.regression                  test_protocol_stretch.uart_tx_nominal_115200 passed
+6485160.01ns INFO     cocotb.regression                  running test_final_challenge.generated_programs_against_reference (12/25)
+9566120.01ns INFO     cocotb.tb                          Generated corpus seed=20270101; 64 loads, 256 cases, 3938 executed descriptors, 23366 pin-cycle comparisons
+9566120.01ns INFO     cocotb.regression                  test_final_challenge.generated_programs_against_reference passed
+9566120.01ns INFO     cocotb.regression                  running test_final_challenge.timer_boundaries (13/25)
+12236460.01ns INFO     cocotb.tb                          Six exact timer durations checked, including 65536 cycles
+12236460.01ns INFO     cocotb.regression                  test_final_challenge.timer_boundaries passed
+12236460.01ns INFO     cocotb.regression                  running test_final_challenge.malformed_descriptor_releases_outputs (14/25)
+12255100.01ns INFO     cocotb.tb                          Four malformed descriptor encodings rejected; outputs released
+12255100.01ns INFO     cocotb.regression                  test_final_challenge.malformed_descriptor_releases_outputs passed
+12255100.01ns INFO     cocotb.regression                  running test_protocol_frontier.usb_ls_handshake_waveforms (15/25)
+12414280.01ns INFO     cocotb.tb                          3 low-speed USB digital handshake waveforms; NRZI, PID, EOP checked
+12414280.01ns INFO     cocotb.regression                  test_protocol_frontier.usb_ls_handshake_waveforms passed
+12414280.01ns INFO     cocotb.regression                  running test_protocol_frontier.swd_request_turnaround_ack (16/25)
+12482040.02ns INFO     cocotb.tb                          4 SWD requests with parity, turnaround, OK/WAIT/FAULT ACK capture; no data phase
+12482040.02ns INFO     cocotb.regression                  test_protocol_frontier.swd_request_turnaround_ack passed
+12482040.02ns INFO     cocotb.regression                  running test_protocol_frontier.can_identifier_arbitration (17/25)
+12580420.02ns INFO     cocotb.tb                          CAN arbitration prefix: winning path + every recessive-bit loss position; ideal transceiver
+12580420.02ns INFO     cocotb.regression                  test_protocol_frontier.can_identifier_arbitration passed
+12580420.02ns INFO     cocotb.regression                  running test_protocol_frontier.onewire_read_byte_slots (18/25)
+14870280.02ns INFO     cocotb.tb                          4 1-Wire read bytes, 32 slots; ideal open-drain bus
+14870280.02ns INFO     cocotb.regression                  test_protocol_frontier.onewire_read_byte_slots passed
+14870280.02ns INFO     cocotb.regression                  running test_protocol_frontier.dht_pulse_width_byte (19/25)
+18255980.02ns INFO     cocotb.tb                          4 DHT-style pulse-width bytes; not full sensor frame/checksum
+18255980.02ns INFO     cocotb.regression                  test_protocol_frontier.dht_pulse_width_byte passed
+18255980.02ns INFO     cocotb.regression                  running test_adaptive_compiler.compiled_i2s_word (20/25)
+18307700.02ns INFO     cocotb.tb                          4 compiler-generated I2S-style left-word cases; WS and MSB-first framing
+18307700.02ns INFO     cocotb.regression                  test_adaptive_compiler.compiled_i2s_word passed
+18307700.02ns INFO     cocotb.regression                  running test_adaptive_compiler.compiled_dmx_prefix (21/25)
+22241800.02ns INFO     cocotb.tb                          3 DMX-style prefixes: break, MAB, zero start code, one 250-kbaud 8N2 slot; no PHY/compliance claim
+22241800.02ns INFO     cocotb.regression                  test_adaptive_compiler.compiled_dmx_prefix passed
+22241800.02ns INFO     cocotb.regression                  running test_adaptive_compiler.compiled_manchester_octet (22/25)
+22277380.02ns INFO     cocotb.tb                          Manchester digital octet: 5 cycles/bit (10 Mb/s nominal); 3/2-cycle halves, not Ethernet compliance
+22277380.02ns INFO     cocotb.regression                  test_adaptive_compiler.compiled_manchester_octet passed
+22277380.02ns INFO     cocotb.regression                  running test_adaptive_compiler.compiled_custom_event_graph (23/25)
+22295220.02ns INFO     cocotb.tb                          4 custom named-graph cases, both branch outcomes and external wait
+22295220.02ns INFO     cocotb.regression                  test_adaptive_compiler.compiled_custom_event_graph passed
+22295220.02ns INFO     cocotb.regression                  running test_graph_optimizer.optimized_two_mode_exhaustive_bytes (24/25)
+23996180.02ns INFO     cocotb.tb                          512 mode/byte cases; 4096 rising and 4096 falling edges; exact inter-edge timing
+23996180.02ns INFO     cocotb.regression                  test_graph_optimizer.optimized_two_mode_exhaustive_bytes passed
+23996180.02ns INFO     cocotb.regression                  running test_unseen_protocols.post_freeze_serial_family (25/25)
+26632020.02ns INFO     cocotb.tb                          32 new contracts; 256 full-duplex byte cases; 4096 clock edges; ready stalls, pin mapping, marker and timing verified
+26632020.02ns INFO     cocotb.regression                  test_unseen_protocols.post_freeze_serial_family passed
+26632020.02ns INFO     cocotb.regression                  ********************************************************************************************************************
+                                                        ** TEST                                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************************
+                                                        ** test.uart_transmit                                           PASS       28880.00           0.29     101193.98  **
+                                                        ** test.uart_receive                                            PASS       29820.00           0.12     256066.77  **
+                                                        ** test.spi_modes                                               PASS       87480.00           0.36     242763.81  **
+                                                        ** test.i2c_byte_ack_and_stretch                                PASS      197400.00           0.78     254618.49  **
+                                                        ** test_extension.additional_spi_modes                          PASS      418200.00           1.94     215971.73  **
+                                                        ** test_extension.ps2_receive_byte                              PASS      184440.00           2.78      66250.66  **
+                                                        ** test_extension.event_selected_control                        PASS       58680.00           0.20     297259.98  **
+                                                        ** test_extension.reset_during_wait_and_unloaded_fault          PASS       24980.00           0.10     253240.69  **
+                                                        ** test_protocol_stretch.jtag_tap_reset_and_scan                PASS      138480.00           0.62     222503.66  **
+                                                        ** test_protocol_stretch.onewire_reset_presence                 PASS     4910520.00          28.43     172753.52  **
+                                                        ** test_protocol_stretch.uart_tx_nominal_115200                 PASS      406280.00           3.85     105523.33  **
+                                                        ** test_final_challenge.generated_programs_against_reference    PASS     3080960.00          20.37     151220.44  **
+                                                        ** test_final_challenge.timer_boundaries                        PASS     2670340.00          17.82     149814.43  **
+                                                        ** test_final_challenge.malformed_descriptor_releases_outputs   PASS       18640.00           0.07     271855.51  **
+                                                        ** test_protocol_frontier.usb_ls_handshake_waveforms            PASS      159180.00           0.59     269556.69  **
+                                                        ** test_protocol_frontier.swd_request_turnaround_ack            PASS       67760.00           0.30     226622.90  **
+                                                        ** test_protocol_frontier.can_identifier_arbitration            PASS       98380.00           0.42     236446.10  **
+                                                        ** test_protocol_frontier.onewire_read_byte_slots               PASS     2289860.00          14.84     154308.52  **
+                                                        ** test_protocol_frontier.dht_pulse_width_byte                  PASS     3385700.00          17.07     198314.58  **
+                                                        ** test_adaptive_compiler.compiled_i2s_word                     PASS       51720.00           0.23     228620.09  **
+                                                        ** test_adaptive_compiler.compiled_dmx_prefix                   PASS     3934100.00          20.14     195350.54  **
+                                                        ** test_adaptive_compiler.compiled_manchester_octet             PASS       35580.00           0.14     253428.20  **
+                                                        ** test_adaptive_compiler.compiled_custom_event_graph           PASS       17840.00           0.07     265174.48  **
+                                                        ** test_graph_optimizer.optimized_two_mode_exhaustive_bytes     PASS     1700960.00          14.61     116410.34  **
+                                                        ** test_unseen_protocols.post_freeze_serial_family              PASS     2635840.00          16.89     156033.26  **
+                                                        ********************************************************************************************************************
+                                                        ** TESTS=25 PASS=25 FAIL=0 SKIP=0                                       26632020.02         163.02     163368.41  **
+                                                        ********************************************************************************************************************
+FST info: dumpfile tb.fst opened for output.

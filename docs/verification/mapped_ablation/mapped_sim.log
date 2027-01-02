@@ -1,0 +1,9 @@
+VCD info: dumpfile mapped_activity.vcd opened for output.
+WINDOW,program_uart,200,25280
+WINDOW,uart_16_transactions,25280,58240
+WINDOW,idle_1000,58240,78240
+WINDOW,program_wait,78240,85080
+WINDOW,external_wait_1000,85640,105640
+WINDOW,external_wait_resume,105640,105940
+PASS external cycle comparisons: 5291
+mapped_tb.v:98: $finish called at 105940000 (1ps)

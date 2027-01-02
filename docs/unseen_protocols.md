@@ -20,7 +20,7 @@ Run from the repository root:
     bash test/run_unseen_protocols.sh
 
 Offline reproducibility passed for all 32 contracts. RTL and functional gate-level
-simulations are pending: 256 mode/payload cases and 4096 clock-edge observations
+simulations passed: 256 mode/payload cases and 4096 clock-edge observations
 per implementation. The source and physical hardware must remain unchanged.
 
 ## Completed results

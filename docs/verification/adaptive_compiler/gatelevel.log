@@ -1,0 +1,35 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_adaptive_compiler COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/study/PENROSE-X/.venv/bin/python3.14
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798847506
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_adaptive_compiler.compiled_i2s_word (1/4)
+ 51720.00ns INFO     cocotb.tb                          4 compiler-generated I2S-style left-word cases; WS and MSB-first framing
+ 51720.00ns INFO     cocotb.regression                  test_adaptive_compiler.compiled_i2s_word passed
+ 51720.00ns INFO     cocotb.regression                  running test_adaptive_compiler.compiled_dmx_prefix (2/4)
+3985820.00ns INFO     cocotb.tb                          3 DMX-style prefixes: break, MAB, zero start code, one 250-kbaud 8N2 slot; no PHY/compliance claim
+3985820.00ns INFO     cocotb.regression                  test_adaptive_compiler.compiled_dmx_prefix passed
+3985820.00ns INFO     cocotb.regression                  running test_adaptive_compiler.compiled_manchester_octet (3/4)
+4021400.00ns INFO     cocotb.tb                          Manchester digital octet: 5 cycles/bit (10 Mb/s nominal); 3/2-cycle halves, not Ethernet compliance
+4021400.00ns INFO     cocotb.regression                  test_adaptive_compiler.compiled_manchester_octet passed
+4021400.00ns INFO     cocotb.regression                  running test_adaptive_compiler.compiled_custom_event_graph (4/4)
+4039240.00ns INFO     cocotb.tb                          4 custom named-graph cases, both branch outcomes and external wait
+4039240.00ns INFO     cocotb.regression                  test_adaptive_compiler.compiled_custom_event_graph passed
+4039240.00ns INFO     cocotb.regression                  ************************************************************************************************************
+                                                        ** TEST                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************************
+                                                        ** test_adaptive_compiler.compiled_i2s_word             PASS       51720.00           0.39     133805.44  **
+                                                        ** test_adaptive_compiler.compiled_dmx_prefix           PASS     3934100.00          23.36     168430.97  **
+                                                        ** test_adaptive_compiler.compiled_manchester_octet     PASS       35580.00           0.13     267182.47  **
+                                                        ** test_adaptive_compiler.compiled_custom_event_graph   PASS       17840.00           0.06     274495.15  **
+                                                        ************************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                  4039240.00          23.94     168701.53  **
+                                                        ************************************************************************************************************
+FST info: dumpfile tb.fst opened for output.

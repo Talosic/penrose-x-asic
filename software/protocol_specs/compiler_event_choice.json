@@ -1,0 +1,56 @@
+{
+  "clock_hz": 50000000,
+  "pins": {
+    "result": 0,
+    "choice": 1,
+    "ready": 2
+  },
+  "states": [
+    {
+      "name": "initialize",
+      "action": "drive",
+      "ticks": 4,
+      "drive": {
+        "result": 0
+      }
+    },
+    {
+      "name": "ready",
+      "action": "wait",
+      "ticks": 1,
+      "pin": "ready",
+      "level": 1
+    },
+    {
+      "name": "decision",
+      "action": "branch",
+      "ticks": 1,
+      "pin": "choice",
+      "true": "yes",
+      "false": "no"
+    },
+    {
+      "name": "no",
+      "action": "drive",
+      "ticks": 17,
+      "drive": {
+        "result": 0
+      },
+      "next": "halt"
+    },
+    {
+      "name": "yes",
+      "action": "drive",
+      "ticks": 17,
+      "drive": {
+        "result": 1
+      },
+      "next": "halt"
+    },
+    {
+      "name": "halt",
+      "action": "halt",
+      "ticks": 1
+    }
+  ]
+}

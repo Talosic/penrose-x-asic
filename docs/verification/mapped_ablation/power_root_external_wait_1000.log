@@ -1,0 +1,21 @@
+OPENROAD: /OpenROAD-flow-scripts/tools/OpenROAD
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /work/physical/pdk/IHP-Open-PDK/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lef/sg13cmos5l_tech.lef, created 15 layers, 52 vias
+[INFO ODB-0227] LEF file: /work/physical/pdk/IHP-Open-PDK/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lef/sg13cmos5l_stdcell.lef, created 84 library cells
+Annotated 17592 pin activities.
+vcd         17592
+unannotated     0
+Group                          Internal          Switching            Leakage              Total
+                                  Power              Power              Power              Power (Watts)
+------------------------------------------------------------------------------------------------
+Sequential           5.800825892948e-04 0.000000000000e+00 8.458588354188e-07 5.809284630232e-04  96.1%
+Combinational        0.000000000000e+00 0.000000000000e+00 3.129008518954e-07 3.129008518954e-07   0.1%
+Clock                3.078157988057e-06 2.007948205573e-05 3.499351253211e-09 2.316113932466e-05   3.8%
+Macro                0.000000000000e+00 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00   0.0%
+Pad                  0.000000000000e+00 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00   0.0%
+------------------------------------------------------------------------------------------------
+Total                5.831607268192e-04 2.007948205573e-05 1.162283638223e-06 6.044025067240e-04 100.0%
+                                  96.5%               3.3%               0.2%

@@ -1,5 +1,25 @@
 # PENROSE-X: A programmable, event-selective protocol engine
 
+## Final competition validation
+
+- 50 successful combined RTL and functional gate-level suite executions.
+- 46,732 pin-cycle comparisons against a software reference.
+- 32 post-freeze synthetic serial configurations.
+- 37 examples in the local compiler workbench.
+- Core and host-wrapper formal induction checks passed.
+- Graph optimization reduced a 40-state example to 22 descriptors.
+- 31.80% lower estimated UART energy versus conventional clocking.
+- 25.93% lower estimated UART energy versus busy-dependent clock gating.
+- 43.80% lower estimated external-wait power versus busy-dependent gating.
+
+All power comparisons are matched, activity-annotated CMOS5L pre-layout
+estimates, not fabricated-silicon measurements.
+
+The verified hardware revision remains unchanged.
+
+[Complete competition evidence](competition_evidence.md)
+
+
 **Pranav Maheshwaran · Jane Street / Tiny Tapeout Protocol Emulator ASIC Competition**
 
 ![Physical layout of the verified PENROSE-X ASIC](verification/physical/gds_render.png)

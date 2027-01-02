@@ -1,0 +1,172 @@
+[
+  {
+    "op": "emit",
+    "ticks": 10,
+    "gpio": 1,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 1
+  },
+  {
+    "op": "emit",
+    "ticks": 5000,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 2
+  },
+  {
+    "op": "emit",
+    "ticks": 600,
+    "gpio": 1,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 3
+  },
+  {
+    "op": "emit",
+    "ticks": 1800,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 4
+  },
+  {
+    "op": "emit",
+    "ticks": 400,
+    "gpio": 1,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 5
+  },
+  {
+    "op": "emit",
+    "ticks": 200,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 6
+  },
+  {
+    "op": "tx_lsb",
+    "ticks": 200,
+    "gpio": 0,
+    "gpio_mask": 0,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 7
+  },
+  {
+    "op": "tx_lsb",
+    "ticks": 200,
+    "gpio": 0,
+    "gpio_mask": 0,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 8
+  },
+  {
+    "op": "tx_lsb",
+    "ticks": 200,
+    "gpio": 0,
+    "gpio_mask": 0,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 9
+  },
+  {
+    "op": "tx_lsb",
+    "ticks": 200,
+    "gpio": 0,
+    "gpio_mask": 0,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 10
+  },
+  {
+    "op": "tx_lsb",
+    "ticks": 200,
+    "gpio": 0,
+    "gpio_mask": 0,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 11
+  },
+  {
+    "op": "tx_lsb",
+    "ticks": 200,
+    "gpio": 0,
+    "gpio_mask": 0,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 12
+  },
+  {
+    "op": "tx_lsb",
+    "ticks": 200,
+    "gpio": 0,
+    "gpio_mask": 0,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 13
+  },
+  {
+    "op": "tx_lsb",
+    "ticks": 200,
+    "gpio": 0,
+    "gpio_mask": 0,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 14
+  },
+  {
+    "op": "emit",
+    "ticks": 400,
+    "gpio": 1,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 15
+  },
+  {
+    "op": "emit",
+    "ticks": 55000,
+    "gpio": 1,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 1,
+    "pin": 0,
+    "next": 16
+  },
+  {
+    "op": "halt",
+    "ticks": 1,
+    "gpio": 0,
+    "gpio_mask": 0,
+    "oe": 0,
+    "oe_mask": 255,
+    "pin": 0,
+    "next": 0
+  }
+]

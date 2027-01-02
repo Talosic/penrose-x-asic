@@ -1,0 +1,185 @@
+[
+  {
+    "op": "emit",
+    "ticks": 300,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 255,
+    "next": 1
+  },
+  {
+    "op": "emit",
+    "ticks": 450,
+    "oe": 0,
+    "oe_mask": 1,
+    "next": 2
+  },
+  {
+    "op": "rx_lsb",
+    "ticks": 2750,
+    "pin": 0,
+    "next": 3
+  },
+  {
+    "op": "emit",
+    "ticks": 300,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 255,
+    "next": 4
+  },
+  {
+    "op": "emit",
+    "ticks": 450,
+    "oe": 0,
+    "oe_mask": 1,
+    "next": 5
+  },
+  {
+    "op": "rx_lsb",
+    "ticks": 2750,
+    "pin": 0,
+    "next": 6
+  },
+  {
+    "op": "emit",
+    "ticks": 300,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 255,
+    "next": 7
+  },
+  {
+    "op": "emit",
+    "ticks": 450,
+    "oe": 0,
+    "oe_mask": 1,
+    "next": 8
+  },
+  {
+    "op": "rx_lsb",
+    "ticks": 2750,
+    "pin": 0,
+    "next": 9
+  },
+  {
+    "op": "emit",
+    "ticks": 300,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 255,
+    "next": 10
+  },
+  {
+    "op": "emit",
+    "ticks": 450,
+    "oe": 0,
+    "oe_mask": 1,
+    "next": 11
+  },
+  {
+    "op": "rx_lsb",
+    "ticks": 2750,
+    "pin": 0,
+    "next": 12
+  },
+  {
+    "op": "emit",
+    "ticks": 300,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 255,
+    "next": 13
+  },
+  {
+    "op": "emit",
+    "ticks": 450,
+    "oe": 0,
+    "oe_mask": 1,
+    "next": 14
+  },
+  {
+    "op": "rx_lsb",
+    "ticks": 2750,
+    "pin": 0,
+    "next": 15
+  },
+  {
+    "op": "emit",
+    "ticks": 300,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 255,
+    "next": 16
+  },
+  {
+    "op": "emit",
+    "ticks": 450,
+    "oe": 0,
+    "oe_mask": 1,
+    "next": 17
+  },
+  {
+    "op": "rx_lsb",
+    "ticks": 2750,
+    "pin": 0,
+    "next": 18
+  },
+  {
+    "op": "emit",
+    "ticks": 300,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 255,
+    "next": 19
+  },
+  {
+    "op": "emit",
+    "ticks": 450,
+    "oe": 0,
+    "oe_mask": 1,
+    "next": 20
+  },
+  {
+    "op": "rx_lsb",
+    "ticks": 2750,
+    "pin": 0,
+    "next": 21
+  },
+  {
+    "op": "emit",
+    "ticks": 300,
+    "gpio": 0,
+    "gpio_mask": 1,
+    "oe": 1,
+    "oe_mask": 255,
+    "next": 22
+  },
+  {
+    "op": "emit",
+    "ticks": 450,
+    "oe": 0,
+    "oe_mask": 1,
+    "next": 23
+  },
+  {
+    "op": "rx_lsb",
+    "ticks": 2750,
+    "pin": 0,
+    "next": 24
+  },
+  {
+    "op": "halt",
+    "ticks": 1,
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 0
+  }
+]

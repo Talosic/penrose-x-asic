@@ -1,0 +1,133 @@
+{
+  "clock_hz": 50000000,
+  "pins": {
+    "tx": 0
+  },
+  "states": [
+    {
+      "name": "idle",
+      "action": "drive",
+      "drive": {
+        "tx": 1
+      },
+      "duration_ns": 200
+    },
+    {
+      "name": "break",
+      "action": "drive",
+      "drive": {
+        "tx": 0
+      },
+      "duration_ns": 100000
+    },
+    {
+      "name": "mab",
+      "action": "drive",
+      "drive": {
+        "tx": 1
+      },
+      "duration_ns": 12000
+    },
+    {
+      "name": "start_code",
+      "action": "drive",
+      "drive": {
+        "tx": 0
+      },
+      "duration_ns": 36000
+    },
+    {
+      "name": "start_code_stop",
+      "action": "drive",
+      "drive": {
+        "tx": 1
+      },
+      "duration_ns": 8000
+    },
+    {
+      "name": "data_start",
+      "action": "drive",
+      "drive": {
+        "tx": 0
+      },
+      "duration_ns": 4000
+    },
+    {
+      "name": "data0",
+      "action": "shift_out",
+      "pin": "tx",
+      "order": "lsb",
+      "duration_ns": 4000
+    },
+    {
+      "name": "data1",
+      "action": "shift_out",
+      "pin": "tx",
+      "order": "lsb",
+      "duration_ns": 4000
+    },
+    {
+      "name": "data2",
+      "action": "shift_out",
+      "pin": "tx",
+      "order": "lsb",
+      "duration_ns": 4000
+    },
+    {
+      "name": "data3",
+      "action": "shift_out",
+      "pin": "tx",
+      "order": "lsb",
+      "duration_ns": 4000
+    },
+    {
+      "name": "data4",
+      "action": "shift_out",
+      "pin": "tx",
+      "order": "lsb",
+      "duration_ns": 4000
+    },
+    {
+      "name": "data5",
+      "action": "shift_out",
+      "pin": "tx",
+      "order": "lsb",
+      "duration_ns": 4000
+    },
+    {
+      "name": "data6",
+      "action": "shift_out",
+      "pin": "tx",
+      "order": "lsb",
+      "duration_ns": 4000
+    },
+    {
+      "name": "data7",
+      "action": "shift_out",
+      "pin": "tx",
+      "order": "lsb",
+      "duration_ns": 4000
+    },
+    {
+      "name": "stop",
+      "action": "drive",
+      "drive": {
+        "tx": 1
+      },
+      "duration_ns": 8000
+    },
+    {
+      "name": "mark",
+      "action": "drive",
+      "drive": {
+        "tx": 1
+      },
+      "duration_ns": 1100000
+    },
+    {
+      "name": "halt",
+      "action": "halt",
+      "ticks": 1
+    }
+  ]
+}

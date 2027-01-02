@@ -1,0 +1,186 @@
+{
+  "clock_hz": 50000000,
+  "pins": {
+    "sck": 0,
+    "ws": 1,
+    "sd": 2
+  },
+  "states": [
+    {
+      "name": "idle",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "sck": 0,
+        "ws": 1,
+        "sd": 0
+      }
+    },
+    {
+      "name": "ws_fall",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "ws": 0
+      }
+    },
+    {
+      "name": "dummy_clock",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "sck": 1
+      }
+    },
+    {
+      "name": "data0",
+      "action": "shift_out",
+      "ticks": 8,
+      "pin": "sd",
+      "order": "msb",
+      "drive": {
+        "sck": 0
+      }
+    },
+    {
+      "name": "rise0",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "sck": 1
+      }
+    },
+    {
+      "name": "data1",
+      "action": "shift_out",
+      "ticks": 8,
+      "pin": "sd",
+      "order": "msb",
+      "drive": {
+        "sck": 0
+      }
+    },
+    {
+      "name": "rise1",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "sck": 1
+      }
+    },
+    {
+      "name": "data2",
+      "action": "shift_out",
+      "ticks": 8,
+      "pin": "sd",
+      "order": "msb",
+      "drive": {
+        "sck": 0
+      }
+    },
+    {
+      "name": "rise2",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "sck": 1
+      }
+    },
+    {
+      "name": "data3",
+      "action": "shift_out",
+      "ticks": 8,
+      "pin": "sd",
+      "order": "msb",
+      "drive": {
+        "sck": 0
+      }
+    },
+    {
+      "name": "rise3",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "sck": 1
+      }
+    },
+    {
+      "name": "data4",
+      "action": "shift_out",
+      "ticks": 8,
+      "pin": "sd",
+      "order": "msb",
+      "drive": {
+        "sck": 0
+      }
+    },
+    {
+      "name": "rise4",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "sck": 1
+      }
+    },
+    {
+      "name": "data5",
+      "action": "shift_out",
+      "ticks": 8,
+      "pin": "sd",
+      "order": "msb",
+      "drive": {
+        "sck": 0
+      }
+    },
+    {
+      "name": "rise5",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "sck": 1
+      }
+    },
+    {
+      "name": "data6",
+      "action": "shift_out",
+      "ticks": 8,
+      "pin": "sd",
+      "order": "msb",
+      "drive": {
+        "sck": 0
+      }
+    },
+    {
+      "name": "rise6",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "sck": 1
+      }
+    },
+    {
+      "name": "data7",
+      "action": "shift_out",
+      "ticks": 8,
+      "pin": "sd",
+      "order": "msb",
+      "drive": {
+        "sck": 0,
+        "ws": 1
+      }
+    },
+    {
+      "name": "rise7",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "sck": 1
+      }
+    },
+    {
+      "name": "halt",
+      "action": "halt",
+      "ticks": 1
+    }
+  ]
+}

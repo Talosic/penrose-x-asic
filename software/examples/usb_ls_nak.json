@@ -1,0 +1,144 @@
+[
+  {
+    "op": "emit",
+    "ticks": 100,
+    "gpio": 2,
+    "gpio_mask": 3,
+    "oe": 3,
+    "oe_mask": 255,
+    "next": 1
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 1,
+    "gpio_mask": 3,
+    "next": 2
+  },
+  {
+    "op": "emit",
+    "ticks": 34,
+    "gpio": 2,
+    "gpio_mask": 3,
+    "next": 3
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 1,
+    "gpio_mask": 3,
+    "next": 4
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 2,
+    "gpio_mask": 3,
+    "next": 5
+  },
+  {
+    "op": "emit",
+    "ticks": 34,
+    "gpio": 1,
+    "gpio_mask": 3,
+    "next": 6
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 2,
+    "gpio_mask": 3,
+    "next": 7
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 1,
+    "gpio_mask": 3,
+    "next": 8
+  },
+  {
+    "op": "emit",
+    "ticks": 34,
+    "gpio": 1,
+    "gpio_mask": 3,
+    "next": 9
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 2,
+    "gpio_mask": 3,
+    "next": 10
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 2,
+    "gpio_mask": 3,
+    "next": 11
+  },
+  {
+    "op": "emit",
+    "ticks": 34,
+    "gpio": 1,
+    "gpio_mask": 3,
+    "next": 12
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 1,
+    "gpio_mask": 3,
+    "next": 13
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 1,
+    "gpio_mask": 3,
+    "next": 14
+  },
+  {
+    "op": "emit",
+    "ticks": 34,
+    "gpio": 2,
+    "gpio_mask": 3,
+    "next": 15
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 2,
+    "gpio_mask": 3,
+    "next": 16
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 1,
+    "gpio_mask": 3,
+    "next": 17
+  },
+  {
+    "op": "emit",
+    "ticks": 67,
+    "gpio": 0,
+    "gpio_mask": 3,
+    "next": 18
+  },
+  {
+    "op": "emit",
+    "ticks": 33,
+    "gpio": 2,
+    "gpio_mask": 3,
+    "next": 19
+  },
+  {
+    "op": "halt",
+    "ticks": 1,
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 0
+  }
+]

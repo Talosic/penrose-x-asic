@@ -1,0 +1,8 @@
+ACTIVITY,program_uart,1254,1254,1254,10,0,10,0
+ACTIVITY,uart_16_transactions,1648,1648,1648,1329,1312,209,1312
+ACTIVITY,idle_1000,1000,1000,1000,0,0,0,0
+ACTIVITY,program_wait,342,342,342,2,0,2,0
+ACTIVITY,external_wait_1000,1000,1000,1000,1000,1000,0,0
+ACTIVITY,external_wait_resume,15,15,15,13,12,4,10
+PASS external cycle comparisons: 5291
+test/tb_clock_ablation.v:97: $finish called at 105940000 (1ps)

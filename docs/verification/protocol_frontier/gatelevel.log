@@ -1,0 +1,39 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_protocol_frontier COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/study/PENROSE-X/.venv/bin/python3.14
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798847633
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_protocol_frontier.usb_ls_handshake_waveforms (1/5)
+159180.00ns INFO     cocotb.tb                          3 low-speed USB digital handshake waveforms; NRZI, PID, EOP checked
+159180.00ns INFO     cocotb.regression                  test_protocol_frontier.usb_ls_handshake_waveforms passed
+159180.00ns INFO     cocotb.regression                  running test_protocol_frontier.swd_request_turnaround_ack (2/5)
+226940.00ns INFO     cocotb.tb                          4 SWD requests with parity, turnaround, OK/WAIT/FAULT ACK capture; no data phase
+226940.00ns INFO     cocotb.regression                  test_protocol_frontier.swd_request_turnaround_ack passed
+226940.00ns INFO     cocotb.regression                  running test_protocol_frontier.can_identifier_arbitration (3/5)
+325320.00ns INFO     cocotb.tb                          CAN arbitration prefix: winning path + every recessive-bit loss position; ideal transceiver
+325320.00ns INFO     cocotb.regression                  test_protocol_frontier.can_identifier_arbitration passed
+325320.00ns INFO     cocotb.regression                  running test_protocol_frontier.onewire_read_byte_slots (4/5)
+2615180.00ns INFO     cocotb.tb                          4 1-Wire read bytes, 32 slots; ideal open-drain bus
+2615180.00ns INFO     cocotb.regression                  test_protocol_frontier.onewire_read_byte_slots passed
+2615180.00ns INFO     cocotb.regression                  running test_protocol_frontier.dht_pulse_width_byte (5/5)
+6000880.00ns INFO     cocotb.tb                          4 DHT-style pulse-width bytes; not full sensor frame/checksum
+6000880.00ns INFO     cocotb.regression                  test_protocol_frontier.dht_pulse_width_byte passed
+6000880.00ns INFO     cocotb.regression                  ***********************************************************************************************************
+                                                        ** TEST                                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************************
+                                                        ** test_protocol_frontier.usb_ls_handshake_waveforms   PASS      159180.00           0.75     212356.03  **
+                                                        ** test_protocol_frontier.swd_request_turnaround_ack   PASS       67760.00           0.27     251883.58  **
+                                                        ** test_protocol_frontier.can_identifier_arbitration   PASS       98380.00           0.37     267491.66  **
+                                                        ** test_protocol_frontier.onewire_read_byte_slots      PASS     2289860.00          15.85     144487.39  **
+                                                        ** test_protocol_frontier.dht_pulse_width_byte         PASS     3385700.00          22.98     147311.73  **
+                                                        ***********************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                 6000880.00          40.22     149203.89  **
+                                                        ***********************************************************************************************************
+FST info: dumpfile tb.fst opened for output.

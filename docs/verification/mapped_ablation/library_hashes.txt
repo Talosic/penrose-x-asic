@@ -1,0 +1,3 @@
+34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad  /Users/study/PENROSE-X/physical/pdk/IHP-Open-PDK/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib
+d16bb609a966ce4463e18c30a7bcd44c925d793a51ab47a259b5acc0ba49ed47  /Users/study/PENROSE-X/physical/pdk/IHP-Open-PDK/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lef/sg13cmos5l_tech.lef
+c47c436758ae87288324aa1f5a84fcc8faf813bf19df1a400b32258fff4e1219  /Users/study/PENROSE-X/physical/pdk/IHP-Open-PDK/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lef/sg13cmos5l_stdcell.lef

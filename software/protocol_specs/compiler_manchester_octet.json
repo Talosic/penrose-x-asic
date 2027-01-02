@@ -1,0 +1,151 @@
+{
+  "clock_hz": 50000000,
+  "pins": {
+    "line": 0
+  },
+  "states": [
+    {
+      "name": "idle",
+      "action": "drive",
+      "duration_ns": 100,
+      "drive": {
+        "line": 0
+      }
+    },
+    {
+      "name": "bit0_half0",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 1
+      }
+    },
+    {
+      "name": "bit0_half1",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 0
+      }
+    },
+    {
+      "name": "bit1_half0",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 0
+      }
+    },
+    {
+      "name": "bit1_half1",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 1
+      }
+    },
+    {
+      "name": "bit2_half0",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 1
+      }
+    },
+    {
+      "name": "bit2_half1",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 0
+      }
+    },
+    {
+      "name": "bit3_half0",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 0
+      }
+    },
+    {
+      "name": "bit3_half1",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 1
+      }
+    },
+    {
+      "name": "bit4_half0",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 0
+      }
+    },
+    {
+      "name": "bit4_half1",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 1
+      }
+    },
+    {
+      "name": "bit5_half0",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 1
+      }
+    },
+    {
+      "name": "bit5_half1",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 0
+      }
+    },
+    {
+      "name": "bit6_half0",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 1
+      }
+    },
+    {
+      "name": "bit6_half1",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 0
+      }
+    },
+    {
+      "name": "bit7_half0",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 0
+      }
+    },
+    {
+      "name": "bit7_half1",
+      "action": "drive",
+      "duration_ns": 50,
+      "drive": {
+        "line": 1
+      }
+    },
+    {
+      "name": "halt",
+      "action": "halt",
+      "ticks": 1
+    }
+  ],
+  "phase_continuous": true,
+  "max_error_ns": 10
+}

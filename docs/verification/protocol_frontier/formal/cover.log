@@ -1,0 +1,31 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Checking cover reachability in step 3..
+##   0:00:00  Checking cover reachability in step 4..
+##   0:00:00  Checking cover reachability in step 5..
+##   0:00:00  Checking cover reachability in step 6..
+##   0:00:00  Checking cover reachability in step 7..
+##   0:00:00  Reached cover statement in step 7 at penrose_formal_top: /var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:138.5-138.58 ($flatten/dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:138$cover$729)
+##   0:00:00  Writing trace to VCD file: /Users/study/PENROSE-X/asic/docs/verification/protocol_frontier/formal/cover0.vcd
+##   0:00:00  Checking cover reachability in step 7..
+##   0:00:00  Checking cover reachability in step 8..
+##   0:00:00  Checking cover reachability in step 9..
+##   0:00:00  Reached cover statement in step 9 at penrose_formal_top: /var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:140.5-140.78 ($flatten/dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:140$cover$739)
+##   0:00:00  Writing trace to VCD file: /Users/study/PENROSE-X/asic/docs/verification/protocol_frontier/formal/cover1.vcd
+##   0:00:00  Checking cover reachability in step 9..
+##   0:00:00  Reached cover statement in step 9 at penrose_formal_top: /var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:143.5-143.39 ($flatten/dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:143$cover$754)
+##   0:00:00  Writing trace to VCD file: /Users/study/PENROSE-X/asic/docs/verification/protocol_frontier/formal/cover2.vcd
+##   0:00:00  Checking cover reachability in step 9..
+##   0:00:00  Reached cover statement in step 9 at penrose_formal_top: /var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:141.5-141.41 ($flatten/dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:141$cover$746)
+##   0:00:00  Writing trace to VCD file: /Users/study/PENROSE-X/asic/docs/verification/protocol_frontier/formal/cover3.vcd
+##   0:00:00  Checking cover reachability in step 9..
+##   0:00:00  Reached cover statement in step 9 at penrose_formal_top: /var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:142.5-142.41 ($flatten/dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:142$cover$750)
+##   0:00:00  Writing trace to VCD file: /Users/study/PENROSE-X/asic/docs/verification/protocol_frontier/formal/cover4.vcd
+##   0:00:00  Checking cover reachability in step 9..
+##   0:00:00  Checking cover reachability in step 10..
+##   0:00:00  Checking cover reachability in step 11..
+##   0:00:00  Reached cover statement in step 11 at penrose_formal_top: /var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:139.5-139.37 ($flatten/dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.YPIhMgOZVo/core_with_properties.sv:139$cover$735)
+##   0:00:00  Writing trace to VCD file: /Users/study/PENROSE-X/asic/docs/verification/protocol_frontier/formal/cover5.vcd
+##   0:00:00  Status: PASSED

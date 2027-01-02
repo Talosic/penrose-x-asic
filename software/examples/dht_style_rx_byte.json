@@ -1,0 +1,169 @@
+[
+  {
+    "op": "wait_high",
+    "ticks": 2000,
+    "pin": 0,
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 1
+  },
+  {
+    "op": "rx_msb",
+    "ticks": 1,
+    "pin": 0,
+    "next": 2
+  },
+  {
+    "op": "wait_low",
+    "ticks": 1,
+    "pin": 0,
+    "next": 3
+  },
+  {
+    "op": "wait_high",
+    "ticks": 2000,
+    "pin": 0,
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 4
+  },
+  {
+    "op": "rx_msb",
+    "ticks": 1,
+    "pin": 0,
+    "next": 5
+  },
+  {
+    "op": "wait_low",
+    "ticks": 1,
+    "pin": 0,
+    "next": 6
+  },
+  {
+    "op": "wait_high",
+    "ticks": 2000,
+    "pin": 0,
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 7
+  },
+  {
+    "op": "rx_msb",
+    "ticks": 1,
+    "pin": 0,
+    "next": 8
+  },
+  {
+    "op": "wait_low",
+    "ticks": 1,
+    "pin": 0,
+    "next": 9
+  },
+  {
+    "op": "wait_high",
+    "ticks": 2000,
+    "pin": 0,
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 10
+  },
+  {
+    "op": "rx_msb",
+    "ticks": 1,
+    "pin": 0,
+    "next": 11
+  },
+  {
+    "op": "wait_low",
+    "ticks": 1,
+    "pin": 0,
+    "next": 12
+  },
+  {
+    "op": "wait_high",
+    "ticks": 2000,
+    "pin": 0,
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 13
+  },
+  {
+    "op": "rx_msb",
+    "ticks": 1,
+    "pin": 0,
+    "next": 14
+  },
+  {
+    "op": "wait_low",
+    "ticks": 1,
+    "pin": 0,
+    "next": 15
+  },
+  {
+    "op": "wait_high",
+    "ticks": 2000,
+    "pin": 0,
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 16
+  },
+  {
+    "op": "rx_msb",
+    "ticks": 1,
+    "pin": 0,
+    "next": 17
+  },
+  {
+    "op": "wait_low",
+    "ticks": 1,
+    "pin": 0,
+    "next": 18
+  },
+  {
+    "op": "wait_high",
+    "ticks": 2000,
+    "pin": 0,
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 19
+  },
+  {
+    "op": "rx_msb",
+    "ticks": 1,
+    "pin": 0,
+    "next": 20
+  },
+  {
+    "op": "wait_low",
+    "ticks": 1,
+    "pin": 0,
+    "next": 21
+  },
+  {
+    "op": "wait_high",
+    "ticks": 2000,
+    "pin": 0,
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 22
+  },
+  {
+    "op": "rx_msb",
+    "ticks": 1,
+    "pin": 0,
+    "next": 23
+  },
+  {
+    "op": "wait_low",
+    "ticks": 1,
+    "pin": 0,
+    "next": 24
+  },
+  {
+    "op": "halt",
+    "ticks": 1,
+    "oe": 0,
+    "oe_mask": 255,
+    "next": 0
+  }
+]

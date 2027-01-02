@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PENROSE-X | Protocol compiler</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #222; background: #fff; font: 15px/1.5 Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 28px; }
+  h1 { font-size: 25px; font-weight: 600; margin: 0 0 3px; }
+  h2 { font-size: 16px; font-weight: 600; margin: 0 0 10px; }
+  p { margin: 0 0 12px; }
+  header { padding-bottom: 18px; border-bottom: 1px solid #ddd; }
+  .muted { color: #666; font-size: 13px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; padding: 20px 0; }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+  .check { flex-direction: row; align-items: center; padding: 9px 0; }
+  select, input, button, textarea { font: inherit; color: inherit; }
+  select, input[type=number], button { padding: 7px 10px; border: 1px solid #bbb; border-radius: 4px; background: #fff; }
+  select { max-width: 100%; }
+  input[type=number] { width: 86px; }
+  button { cursor: pointer; font-size: 13px; }
+  button:hover:not(:disabled) { background: #f3f3f3; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: #244b75; border-color: #244b75; color: #fff; font-weight: 600; }
+  button.primary:hover:not(:disabled) { background: #1c3d62; }
+  .columns { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 30px; }
+  .columns section { min-width: 0; }
+  textarea { width: 100%; height: 520px; resize: vertical; padding: 12px; border: 1px solid #bbb; border-radius: 3px; background: #fafafa; font: 12px/1.5 ui-monospace, monospace; white-space: pre; overflow: auto; }
+  .status { color: #23683b; font-size: 14px; margin: 0 0 10px; overflow-wrap: anywhere; }
+  .bad { color: #a32222; }
+  .summary { padding: 10px 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; }
+  #details { font-size: 13px; color: #555; white-space: pre-wrap; margin: 10px 0; overflow-wrap: anywhere; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  .tablewrap { max-height: 380px; overflow: auto; border-top: 1px solid #ddd; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font: 12px ui-monospace, monospace; white-space: nowrap; }
+  th, td { padding: 8px 7px; border-bottom: 1px solid #e8e8e8; }
+  th { background: #f5f5f5; position: sticky; top: 0; font-weight: 600; }
+  footer { margin-top: 26px; padding-top: 14px; border-top: 1px solid #ddd; }
+  @media (max-width: 800px) { main { padding: 20px 16px; } .columns { grid-template-columns: 1fr; gap: 22px; } textarea { height: 340px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>PENROSE-X protocol compiler</h1>
+  <p class="muted">Pranav Maheshwaran &middot; 32 descriptors &middot; 50 MHz</p>
+  <p>Edit a protocol description and compile it into firmware for the ASIC.</p>
+</header>
+<div class="controls">
+  <label>Example<select id="example"></select></label>
+  <label>TX byte (0–255)<input id="tx" type="number" min="0" max="255" value="165"></label>
+  <label class="check"><input type="checkbox" id="opt"> Optimize graph</label>
+  <button class="primary" id="compile">Compile</button>
+</div>
+<div class="columns">
+  <section>
+    <h2>Protocol JSON</h2>
+    <textarea id="source" spellcheck="false" aria-label="Protocol JSON"></textarea>
+  </section>
+  <section>
+    <h2>Compiler output</h2>
+    <p id="status" class="status" role="status" aria-live="polite">Loading examples…</p>
+    <p class="summary"><strong id="states">—</strong> source states &rarr; <strong id="words">—</strong> descriptors<br><span class="muted"><span id="records">—</span> host records &middot; <span id="capacity">Compile to view memory usage.</span></span></p>
+    <div id="details"></div>
+    <div class="downloads">
+      <button id="firmware" disabled>Firmware JSON</button>
+      <button id="host" disabled>Host records</button>
+      <button id="certificate" disabled>Certificate</button>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>Addr</th><th>Op</th><th>Ticks</th><th>Next</th><th>64-bit word</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</div>
+<footer class="muted">This tool uses the repository's Python compiler. Compilation does not run a simulation or alter the ASIC.</footer>
+</main>
+<script>
+
+const $=id=>document.getElementById(id);
+let examples={},result=null;
+function status(s,bad=false){$('status').textContent=s;$('status').classList.toggle('bad',bad)}
+function clearResult(){result=null;for(const id of ['states','words','records'])$(id).textContent='—';$('capacity').textContent='Compile to view memory utilization.';$('details').textContent='';$('rows').replaceChildren();for(const id of ['firmware','host','certificate'])$(id).disabled=true}
+function selectExample(){const name=$('example').value;$('source').value=JSON.stringify(examples[name],null,2);$('opt').checked=name==='optimizer_two_mode';clearResult();status('Ready to compile.')}
+async function compile(){clearResult();for(const id of ['compile','source','example','tx','opt'])$(id).disabled=true;try{
+ const tx=Number($('tx').value);if(!$('tx').value||!Number.isInteger(tx)||tx<0||tx>255)throw Error('Enter a TX byte from 0 through 255.');
+ const spec=JSON.parse($('source').value);
+ status('Compiling…');
+ const response=await fetch('/api/compile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({spec,tx,optimize:$('opt').checked})});
+ const r=await response.json();if(!response.ok)throw Error(r.error||'Compiler failed');
+ result=r;$('states').textContent=r.source_states;$('words').textContent=r.descriptor_count;$('records').textContent=r.host_records.length;
+ 
+ $('capacity').textContent=(32-r.descriptor_count)+' descriptors free · '+(r.descriptor_count/32*100).toFixed(1)+'% occupied';
+ $('details').textContent='Reachable descriptors: '+r.report.reachable_descriptors+'\nControl flow: '+(r.report.acyclic?'acyclic':'cyclic (termination not established)')+'\nExternal waits: '+(r.report.external_waits?'yes; conditional progress':'none')+(r.certificate?'\nGraph relation certificate: checked by Python optimizer':'');
+ for(const [i,w] of r.firmware.entries()){const tr=document.createElement('tr');for(const v of [i,w.op,w.ticks,w.next,r.hex_words[i]]){const td=document.createElement('td');td.textContent=v;tr.append(td)}$('rows').append(tr)}
+ $('firmware').disabled=false;$('host').disabled=false;$('certificate').disabled=!r.certificate;
+ status('Compilation successful.');
+ }catch(e){status(e.message,true)}finally{for(const id of ['compile','source','example','tx','opt'])$(id).disabled=false}}
+function download(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('example').addEventListener('change',()=>{selectExample();compile()});$('compile').addEventListener('click',compile);
+for(const id of ['source','tx','opt'])$(id).addEventListener('input',()=>{clearResult();status('Modified. Recompile to update outputs.')});
+$('firmware').addEventListener('click',()=>result&&download('penrose_firmware.json',result.firmware));
+$('host').addEventListener('click',()=>result&&download('penrose_host_records.json',result.host_records));
+$('certificate').addEventListener('click',()=>result?.certificate&&download('penrose_certificate.json',result.certificate));
+(async()=>{try{const resp=await fetch('/api/examples');if(!resp.ok)throw Error('Unable to load examples');examples=await resp.json();for(const name of Object.keys(examples)){const o=document.createElement('option');o.value=name;o.textContent=name==='optimizer_two_mode'?'Two-mode protocol (graph sharing)':name.replaceAll('_',' ');$('example').append(o)}if(!Object.keys(examples).length)throw Error('No protocol examples found');$('example').value=examples.optimizer_two_mode?'optimizer_two_mode':Object.keys(examples)[0];selectExample();await compile()}catch(e){status(e.message,true)}})()
+
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+PASS usb_ls_ack: 20/20 reachable words, longest path 20 descriptors, 734 cycles (excluding initial host handshake and wait stalls); no wait-dependent liveness
+PASS usb_ls_nak: 20/20 reachable words, longest path 20 descriptors, 734 cycles (excluding initial host handshake and wait stalls); no wait-dependent liveness
+PASS usb_ls_stall: 20/20 reachable words, longest path 20 descriptors, 734 cycles (excluding initial host handshake and wait stalls); no wait-dependent liveness
+PASS swd_request_ack: 26/26 reachable words, longest path 26 descriptors, 201 cycles (excluding initial host handshake and wait stalls); no wait-dependent liveness
+PASS can_arbitration: 25/25 reachable words, longest path 20 descriptors, 656 cycles (excluding initial host handshake and wait stalls); no wait-dependent liveness
+PASS onewire_read_byte: 25/25 reachable words, longest path 25 descriptors, 28001 cycles (excluding initial host handshake and wait stalls); no wait-dependent liveness
+PASS dht_style_rx_byte: 25/25 reachable words, longest path 25 descriptors, 16017 cycles (excluding initial host handshake and wait stalls); conditional on external events
+PASS: all reachable branch outcomes terminate and HALT releases outputs

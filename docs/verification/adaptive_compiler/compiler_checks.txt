@@ -1,0 +1,15 @@
+PASS compiler_dmx_prefix: 17 words, reproducible compiled image
+PASS compiler_event_choice: 6 words, reproducible compiled image
+PASS compiler_i2s_word: 20 words, reproducible compiled image
+PASS compiler_manchester_octet: 18 words, reproducible compiled image
+PASS rejects uncertified clock: only verified nominal 50 MHz target
+PASS rejects duplicate pin: pins must be unique physical GPIO indices 0..7
+PASS rejects ninth GPIO: pins must be unique physical GPIO indices 0..7
+PASS rejects unloaded branch target: a: missing/unknown target
+PASS rejects sub-cycle pulse: a: duration below one clock period
+PASS rejects exact 50 ns request: a: timing quantization error 10 ns > 0 ns
+PASS rejects descriptor overflow: requires 33 descriptors; capacity 32
+PASS rejects unbounded loop without opt-in: reachable cyclic control flow; opt in explicitly
+PASS rejects nonadjacent false target: a: false target must be physically next; avoids hidden cycles
+PASS long pure hold split into exact timer-bounded chunks
+PASS opted-in loop is explicitly marked not proven terminating

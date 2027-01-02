@@ -1,0 +1,7 @@
+window,root_cycles,root_ctrl,root_timer,busy_ctrl,busy_timer,event_ctrl,event_timer,event_vs_root_edge_reduction_pct,event_vs_busy_edge_reduction_pct
+program_uart,1254,1254,1254,10,0,10,0,99.601,0.000
+uart_16_transactions,1648,1648,1648,1329,1312,209,1312,53.853,42.408
+idle_1000,1000,1000,1000,0,0,0,0,100.000,
+program_wait,342,342,342,2,0,2,0,99.708,0.000
+external_wait_1000,1000,1000,1000,1000,1000,0,0,100.000,100.000
+external_wait_resume,15,15,15,13,12,4,10,53.333,44.000
