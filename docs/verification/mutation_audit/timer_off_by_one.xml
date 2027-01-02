@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_final_challenge" errors="0" failures="2" skipped="0" tests="3" time="0.129" timestamp="2027-01-02T02:54:39.165890+00:00" hostname="mac"><testcase classname="test_final_challenge" name="generated_programs_against_reference" time="0.093"><failure message="((0, 0), 1, 'tx_lsb', 0, (128, 128), (184, 129))&#10;assert (128, 128) == (184, 129)" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_final_challenge.py", line 152, in generated_programs_against_reference
+    c, s = await run_case(h, program, payload, pins, (i, j))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_final_challenge.py", line 135, in run_case
+    assert (h.gpio(), h.oe()) == (gpio, oe), (
+        label, pc, op, offset, (h.gpio(), h.oe()), (gpio, oe))
+AssertionError: ((0, 0), 1, 'tx_lsb', 0, (128, 128), (184, 129))
+assert (128, 128) == (184, 129)
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858479" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_final_challenge.py" /><property name="line" value="144" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="61420.0" /><property name="sim_time_duration" value="61420.0" /><property name="sim_time_ratio" value="663562.1060211755" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858479
+</system-err></testcase><testcase classname="test_final_challenge" name="timer_boundaries" time="0.010"><failure message="(('timer', 1), 1, 'emit', 0, (128, 128), (129, 129))&#10;assert (128, 128) == (129, 129)" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_final_challenge.py", line 175, in timer_boundaries
+    await run_case(h, program, 0, 0, ("timer", ticks))
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_final_challenge.py", line 135, in run_case
+    assert (h.gpio(), h.oe()) == (gpio, oe), (
+        label, pc, op, offset, (h.gpio(), h.oe()), (gpio, oe))
+AssertionError: (('timer', 1), 1, 'emit', 0, (128, 128), (129, 129))
+assert (128, 128) == (129, 129)
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858479" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_final_challenge.py" /><property name="line" value="159" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="61420.001" /><property name="sim_time_stop" value="67740.001" /><property name="sim_time_duration" value="6320.000000000007" /><property name="sim_time_ratio" value="641073.8229066023" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858479
+</system-err></testcase><testcase classname="test_final_challenge" name="malformed_descriptor_releases_outputs" time="0.027"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858479" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_final_challenge.py" /><property name="line" value="185" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="67740.002" /><property name="sim_time_stop" value="86380.002" /><property name="sim_time_duration" value="18640.0" /><property name="sim_time_ratio" value="697329.6669545822" /></properties></testcase></testsuite></testsuites>

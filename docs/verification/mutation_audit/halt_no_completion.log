@@ -1,0 +1,58 @@
+rm -f results.xml
+mkdir -p sim_build/rtl
+/opt/homebrew/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src -f sim_build/rtl/cmds.f  /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src/project.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src/penrose_core.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/penrose_icg_sim.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/study/PENROSE-X/.venv/bin/python3.14
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798858537
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.uart_transmit (1/4)
+ 28960.00ns WARNING  cocotb.regression                  test.uart_transmit failed
+                                                        Traceback (most recent call last):
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 76, in uart_transmit
+                                                            await h.done()
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 61, in done
+                                                            raise AssertionError('completion timeout')
+                                                        AssertionError: completion timeout
+ 28960.00ns INFO     cocotb.regression                  running test.uart_receive (2/4)
+ 57980.00ns WARNING  cocotb.regression                  test.uart_receive failed
+                                                        Traceback (most recent call last):
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 88, in uart_receive
+                                                            await h.done()
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 61, in done
+                                                            raise AssertionError('completion timeout')
+                                                        AssertionError: completion timeout
+ 57980.00ns INFO     cocotb.regression                  running test.spi_modes (3/4)
+101220.00ns WARNING  cocotb.regression                  test.spi_modes failed
+                                                        Traceback (most recent call last):
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 117, in spi_modes
+                                                            await h.done()
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 61, in done
+                                                            raise AssertionError('completion timeout')
+                                                        AssertionError: completion timeout
+101220.00ns INFO     cocotb.regression                  running test.i2c_byte_ack_and_stretch (4/4)
+174480.00ns WARNING  cocotb.regression                  test.i2c_byte_ack_and_stretch failed
+                                                        Traceback (most recent call last):
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 149, in i2c_byte_ack_and_stretch
+                                                            assert h.status()&0x20 and not h.status()&0x10
+                                                        AssertionError: assert ((128 & 32))
+                                                         +  where 128 = status()
+                                                         +    where status = <test.Host object at 0x10c358050>.status
+174480.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test.uart_transmit              FAIL       28960.00           0.04     670860.83  **
+                                                        ** test.uart_receive               FAIL       29020.00           0.04     683992.35  **
+                                                        ** test.spi_modes                  FAIL       43240.00           0.07     663159.67  **
+                                                        ** test.i2c_byte_ack_and_stretch   FAIL       73260.00           0.11     658868.75  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0              174480.00           0.27     657976.56  **
+                                                        ***************************************************************************************
+FST info: dumpfile tb.fst opened for output.
+make: *** [results.xml] Error 4

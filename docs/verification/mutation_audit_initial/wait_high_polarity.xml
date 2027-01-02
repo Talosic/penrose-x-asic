@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_extension" errors="0" failures="3" skipped="0" tests="4" time="0.810" timestamp="2027-01-02T02:48:40.767665+00:00" hostname="mac"><testcase classname="test_extension" name="additional_spi_modes" time="0.635"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858120" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/test_extension.py" /><property name="line" value="72" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="418200.0" /><property name="sim_time_duration" value="418200.0" /><property name="sim_time_ratio" value="659066.987694726" /></properties></testcase><testcase classname="test_extension" name="ps2_receive_byte" time="0.105"><failure message="completion timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/test_extension.py", line 108, in ps2_receive_byte
+    await h.done()
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/test.py", line 61, in done
+    raise AssertionError('completion timeout')
+AssertionError: completion timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858120" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/test_extension.py" /><property name="line" value="87" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="418200.001" /><property name="sim_time_stop" value="492640.001" /><property name="sim_time_duration" value="74440.0" /><property name="sim_time_ratio" value="707901.2015968884" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858120
+</system-err></testcase><testcase classname="test_extension" name="event_selected_control" time="0.026"><failure message="completion timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/test_extension.py", line 128, in event_selected_control
+    await h.done()
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/test.py", line 61, in done
+    raise AssertionError('completion timeout')
+AssertionError: completion timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858120" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/test_extension.py" /><property name="line" value="113" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="492640.002" /><property name="sim_time_stop" value="510680.002" /><property name="sim_time_duration" value="18040.0" /><property name="sim_time_ratio" value="695973.1304657835" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858120
+</system-err></testcase><testcase classname="test_extension" name="reset_during_wait_and_unloaded_fault" time="0.044"><failure message="completion timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/test_extension.py", line 155, in reset_during_wait_and_unloaded_fault
+    await h.done()
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/test.py", line 61, in done
+    raise AssertionError('completion timeout')
+AssertionError: completion timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858120" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/test_extension.py" /><property name="line" value="133" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="510680.003" /><property name="sim_time_stop" value="541520.003" /><property name="sim_time_duration" value="30840.0" /><property name="sim_time_ratio" value="696798.9121542913" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858120
+</system-err></testcase></testsuite></testsuites>

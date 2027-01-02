@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test" errors="0" failures="4" skipped="0" tests="4" time="0.007" timestamp="2027-01-02T02:56:04.911208+00:00" hostname="mac"><testcase classname="test" name="uart_transmit" time="0.003"><failure message="host acknowledgement timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 69, in uart_transmit
+    h=Host(dut);await h.reset();await h.load('uart_tx')
+                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 43, in load
+    await self.cmd(0,i&amp;15);await self.cmd(1,i&gt;&gt;4)
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 39, in cmd
+    raise AssertionError('host acknowledgement timeout')
+AssertionError: host acknowledgement timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858564" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="67" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="960.0" /><property name="sim_time_duration" value="960.0" /><property name="sim_time_ratio" value="365053.7203021951" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858564
+</system-err></testcase><testcase classname="test" name="uart_receive" time="0.002"><failure message="host acknowledgement timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 81, in uart_receive
+    h=Host(dut);await h.reset(1);await h.load('uart_rx')
+                                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 43, in load
+    await self.cmd(0,i&amp;15);await self.cmd(1,i&gt;&gt;4)
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 39, in cmd
+    raise AssertionError('host acknowledgement timeout')
+AssertionError: host acknowledgement timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858564" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="79" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="960.001" /><property name="sim_time_stop" value="1920.001" /><property name="sim_time_duration" value="960.0" /><property name="sim_time_ratio" value="604518.0125087446" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858564
+</system-err></testcase><testcase classname="test" name="spi_modes" time="0.002"><failure message="host acknowledgement timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 96, in spi_modes
+    await h.load(f'spi{mode}')
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 43, in load
+    await self.cmd(0,i&amp;15);await self.cmd(1,i&gt;&gt;4)
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 39, in cmd
+    raise AssertionError('host acknowledgement timeout')
+AssertionError: host acknowledgement timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858564" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="91" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="1920.002" /><property name="sim_time_stop" value="2880.002" /><property name="sim_time_duration" value="960.0" /><property name="sim_time_ratio" value="624694.97241258" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858564
+</system-err></testcase><testcase classname="test" name="i2c_byte_ack_and_stretch" time="0.001"><failure message="host acknowledgement timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 124, in i2c_byte_ack_and_stretch
+    await h.reset(3);await h.load('i2c_byte')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 43, in load
+    await self.cmd(0,i&amp;15);await self.cmd(1,i&gt;&gt;4)
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 39, in cmd
+    raise AssertionError('host acknowledgement timeout')
+AssertionError: host acknowledgement timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858564" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="120" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="2880.003" /><property name="sim_time_stop" value="3840.003" /><property name="sim_time_duration" value="960.0" /><property name="sim_time_ratio" value="645703.7290347688" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858564
+</system-err></testcase></testsuite></testsuites>

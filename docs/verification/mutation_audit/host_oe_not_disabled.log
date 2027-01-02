@@ -1,0 +1,34 @@
+rm -f results.xml
+mkdir -p sim_build/rtl
+/opt/homebrew/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src -f sim_build/rtl/cmds.f  /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src/project.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src/penrose_core.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/penrose_icg_sim.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_pin_safety COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/study/PENROSE-X/.venv/bin/python3.14
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798858569
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_pin_safety.asynchronous_output_isolation (1/1)
+  4261.00ns WARNING  cocotb.regression                  test_pin_safety.asynchronous_output_isolation failed
+                                                        Traceback (most recent call last):
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_pin_safety.py", line 39, in asynchronous_output_isolation
+                                                            assert h.oe() == 0, (
+                                                                "Output drivers were not immediately isolated"
+                                                            )
+                                                        AssertionError: Output drivers were not immediately isolated
+                                                        assert 255 == 0
+                                                         +  where 255 = oe()
+                                                         +    where oe = <test.Host object at 0x1095f52b0>.oe
+  4261.00ns INFO     cocotb.regression                  *******************************************************************************************************
+                                                        ** TEST                                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************************
+                                                        ** test_pin_safety.asynchronous_output_isolation   FAIL        4261.00           0.01     495510.74  **
+                                                        *******************************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                                4261.00           0.01     441436.20  **
+                                                        *******************************************************************************************************
+FST info: dumpfile tb.fst opened for output.
+make: *** [results.xml] Error 1

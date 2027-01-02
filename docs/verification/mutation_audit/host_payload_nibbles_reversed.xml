@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test" errors="0" failures="3" skipped="0" tests="4" time="0.228" timestamp="2027-01-02T02:56:05.962304+00:00" hostname="mac"><testcase classname="test" name="uart_transmit" time="0.034"><failure message="assert ((1 &amp; 1) and (0 &amp; 1) == 1)&#10; +  where 1 = oe()&#10; +    where oe = &lt;test.Host object at 0x10b9e92b0&gt;.oe&#10; +  and   0 = gpio()&#10; +    where gpio = &lt;test.Host object at 0x10b9e92b0&gt;.gpio" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 74, in uart_transmit
+    assert h.oe()&amp;1 and (h.gpio()&amp;1)==bit
+AssertionError: assert ((1 &amp; 1) and (0 &amp; 1) == 1)
+ +  where 1 = oe()
+ +    where oe = &lt;test.Host object at 0x10b9e92b0&gt;.oe
+ +  and   0 = gpio()
+ +    where gpio = &lt;test.Host object at 0x10b9e92b0&gt;.gpio
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858565" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="67" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="21520.0" /><property name="sim_time_duration" value="21520.0" /><property name="sim_time_ratio" value="624296.650102445" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858565
+</system-err></testcase><testcase classname="test" name="uart_receive" time="0.043"><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858565" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="79" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="21520.001" /><property name="sim_time_stop" value="51340.001" /><property name="sim_time_duration" value="29819.999999999996" /><property name="sim_time_ratio" value="688151.8661446152" /></properties></testcase><testcase classname="test" name="spi_modes" time="0.053"><failure message="assert (2 &amp; 1) == ((165 &gt;&gt; (7 - 0)) &amp; 1)" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 112, in spi_modes
+    assert (gpio&amp;1)==((tx&gt;&gt;(7-count))&amp;1)
+AssertionError: assert (2 &amp; 1) == ((165 &gt;&gt; (7 - 0)) &amp; 1)
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858565" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="91" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="51340.002" /><property name="sim_time_stop" value="86180.002" /><property name="sim_time_duration" value="34839.99999999999" /><property name="sim_time_ratio" value="658175.522916992" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858565
+</system-err></testcase><testcase classname="test" name="i2c_byte_ack_and_stretch" time="0.097"><failure message="assert 0 == ((165 &gt;&gt; (7 - 0)) &amp; 1)" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 143, in i2c_byte_ack_and_stretch
+    if rises&lt;8:assert sda==((tx&gt;&gt;(7-rises))&amp;1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: assert 0 == ((165 &gt;&gt; (7 - 0)) &amp; 1)
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858565" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="120" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="86180.003" /><property name="sim_time_stop" value="147680.003" /><property name="sim_time_duration" value="61500.0" /><property name="sim_time_ratio" value="635416.7344014865" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858565
+</system-err></testcase></testsuite></testsuites>

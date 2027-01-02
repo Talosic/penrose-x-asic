@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_pin_safety" errors="0" failures="1" skipped="0" tests="1" time="0.009" timestamp="2027-01-02T02:56:09.978754+00:00" hostname="mac"><testcase classname="test_pin_safety" name="asynchronous_output_isolation" time="0.009"><failure message="Output drivers were not immediately isolated&#10;assert 255 == 0&#10; +  where 255 = oe()&#10; +    where oe = &lt;test.Host object at 0x1095f52b0&gt;.oe" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_pin_safety.py", line 39, in asynchronous_output_isolation
+    assert h.oe() == 0, (
+        "Output drivers were not immediately isolated"
+    )
+AssertionError: Output drivers were not immediately isolated
+assert 255 == 0
+ +  where 255 = oe()
+ +    where oe = &lt;test.Host object at 0x1095f52b0&gt;.oe
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858569" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_pin_safety.py" /><property name="line" value="7" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="4261.0" /><property name="sim_time_duration" value="4261.0" /><property name="sim_time_ratio" value="495510.744418126" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858569
+</system-err></testcase></testsuite></testsuites>

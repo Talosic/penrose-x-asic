@@ -1,0 +1,43 @@
+rm -f results.xml
+mkdir -p sim_build/rtl
+/opt/homebrew/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/../src -f sim_build/rtl/cmds.f  /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/../src/project.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/../src/penrose_core.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/penrose_icg_sim.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_extension COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/study/PENROSE-X/.venv/bin/python3.14
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798858112
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_extension.additional_spi_modes (1/4)
+418200.00ns INFO     cocotb.tb                          64 SPI mode 1/2 byte exchanges; 4 program loads
+418200.00ns INFO     cocotb.regression                  test_extension.additional_spi_modes passed
+418200.00ns INFO     cocotb.regression                  running test_extension.ps2_receive_byte (2/4)
+602640.00ns INFO     cocotb.tb                          16 PS/2-style receive frames; byte capture only, not parity validation
+602640.00ns INFO     cocotb.regression                  test_extension.ps2_receive_byte passed
+602640.00ns INFO     cocotb.regression                  running test_extension.event_selected_control (3/4)
+661320.00ns INFO     cocotb.tb                          6 externally selected branch outcomes across three wait intervals
+661320.00ns INFO     cocotb.regression                  test_extension.event_selected_control passed
+661320.00ns INFO     cocotb.regression                  running test_extension.reset_during_wait_and_unloaded_fault (4/4)
+674120.00ns WARNING  cocotb.regression                  test_extension.reset_during_wait_and_unloaded_fault failed
+                                                        Traceback (most recent call last):
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-njdntfs6/test/test_extension.py", line 146, in reset_during_wait_and_unloaded_fault
+                                                            assert h.status() & 0x10
+                                                        AssertionError: assert (192 & 16)
+                                                         +  where 192 = status()
+                                                         +    where status = <test.Host object at 0x1074e83e0>.status
+674120.00ns INFO     cocotb.regression                  *************************************************************************************************************
+                                                        ** TEST                                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************************
+                                                        ** test_extension.additional_spi_modes                   PASS      418200.00           0.63     660689.51  **
+                                                        ** test_extension.ps2_receive_byte                       PASS      184440.00           0.25     730384.33  **
+                                                        ** test_extension.event_selected_control                 PASS       58680.00           0.09     635980.07  **
+                                                        ** test_extension.reset_during_wait_and_unloaded_fault   FAIL       12800.00           0.02     623613.28  **
+                                                        *************************************************************************************************************
+                                                        ** TESTS=4 PASS=3 FAIL=1 SKIP=0                                    674120.00           1.00     673866.18  **
+                                                        *************************************************************************************************************
+FST info: dumpfile tb.fst opened for output.
+make: *** [results.xml] Error 1

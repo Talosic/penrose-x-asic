@@ -1,0 +1,193 @@
+{
+  "source_revision": "71dc19bdcc348ae8e9a323ad9efdea4712d67742",
+  "hardware_revision": "d5ceec48702d57276a80c79f6d7bddf5ab4cc184",
+  "source_sha256": {
+    "src/penrose_core.v": "dac5e906768fdeec2ed925f7d41750853d8665a7746b6957297551acc468dd65",
+    "src/project.v": "ed7f92d1745adf1d6d1320a61aa8ee5aaf3dfd25d1546de24809d53b221e13eb"
+  },
+  "method": "targeted module, full regression on survivors; compile errors/timeouts are not kills",
+  "mutations": [
+    {
+      "id": "timer_off_by_one",
+      "file": "src/penrose_core.v",
+      "before": "timer<=duration;",
+      "after": "timer<=duration+1'b1;",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "timer_decrement_two",
+      "file": "src/penrose_core.v",
+      "before": "timer<=timer-1'b1;",
+      "after": "timer<=timer-2'd2;",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "gpio_mask_ignored",
+      "file": "src/penrose_core.v",
+      "before": "gpio<=(gpio & ~gm)|(gv & gm);",
+      "after": "gpio<=gv;",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "oe_mask_ignored",
+      "file": "src/penrose_core.v",
+      "before": "oe<=(oe & ~em)|(ev & em);",
+      "after": "oe<=ev;",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "tx_lsb_wrong_end",
+      "file": "src/penrose_core.v",
+      "before": "gpio[pin]<=tx[0];",
+      "after": "gpio[pin]<=tx[7];",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "tx_msb_wrong_end",
+      "file": "src/penrose_core.v",
+      "before": "gpio[pin]<=tx[7];",
+      "after": "gpio[pin]<=tx[0];",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "tx_lsb_no_advance",
+      "file": "src/penrose_core.v",
+      "before": "TX_LSB: begin gpio[pin]<=tx[0];tx<={1'b0,tx[7:1]};end",
+      "after": "TX_LSB: begin gpio[pin]<=tx[0];tx<=tx;end",
+      "target": "test"
+    },
+    {
+      "id": "rx_lsb_wrong_order",
+      "file": "src/penrose_core.v",
+      "before": "RX_LSB: rx<={p,rx[7:1]};",
+      "after": "RX_LSB: rx<={rx[6:0],p};",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "rx_msb_wrong_order",
+      "file": "src/penrose_core.v",
+      "before": "RX_MSB: rx<={rx[6:0],p};",
+      "after": "RX_MSB: rx<={p,rx[7:1]};",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "branch_pin_reversed",
+      "file": "src/penrose_core.v",
+      "before": "BRANCH_H: if(!p)",
+      "after": "BRANCH_H: if(p)",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "branch_rx_reversed",
+      "file": "src/penrose_core.v",
+      "before": "BRANCH_RX: if(!rx[0])",
+      "after": "BRANCH_RX: if(rx[0])",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "open_drain_wrong_polarity",
+      "file": "src/penrose_core.v",
+      "before": "oe[pin]<=!tx[7];",
+      "after": "oe[pin]<=tx[7];",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "open_drain_drives_high",
+      "file": "src/penrose_core.v",
+      "before": "OD_MSB: begin gpio[pin]<=0;",
+      "after": "OD_MSB: begin gpio[pin]<=1;",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "halt_no_completion",
+      "file": "src/penrose_core.v",
+      "before": "HALT: begin busy<=0;done<=1;end",
+      "after": "HALT: begin busy<=0;done<=0;end",
+      "target": "test"
+    },
+    {
+      "id": "fault_retains_oe",
+      "file": "src/penrose_core.v",
+      "before": "busy<=0;fault<=1;oe<=0;",
+      "after": "busy<=0;fault<=1;oe<=oe;",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "unloaded_descriptor_accepted",
+      "file": "src/penrose_core.v",
+      "before": "if(!loaded[pc] || d[63:60]!=0 || op>OD_LSB)",
+      "after": "if(d[63:60]!=0 || op>OD_LSB)",
+      "target": "test_extension"
+    },
+    {
+      "id": "wrong_program_counter",
+      "file": "src/penrose_core.v",
+      "before": "pc<=target;",
+      "after": "pc<=pc+1'b1;",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "wait_high_polarity",
+      "file": "src/penrose_core.v",
+      "before": "wire ready_descriptor = (op!=WAIT_H || p)",
+      "after": "wire ready_descriptor = (op!=WAIT_H || !p)",
+      "target": "test_extension"
+    },
+    {
+      "id": "start_does_not_clear_rx",
+      "file": "src/penrose_core.v",
+      "before": "tx<=tx_data;rx<=0;",
+      "after": "tx<=tx_data;rx<=rx;",
+      "target": "test_final_challenge"
+    },
+    {
+      "id": "loaded_bitmap_wrong_word",
+      "file": "src/penrose_core.v",
+      "before": "if(write_ok) loaded[addr]<=1;",
+      "after": "if(write_ok) loaded[addr^5'd1]<=1;",
+      "target": "test"
+    },
+    {
+      "id": "host_ack_inverted",
+      "file": "src/project.v",
+      "before": "ack<=toggle_sync;",
+      "after": "ack<=!toggle_sync;",
+      "target": "test"
+    },
+    {
+      "id": "host_payload_nibbles_reversed",
+      "file": "src/project.v",
+      "before": "tx<={nib,tx[7:4]};",
+      "after": "tx<={tx[3:0],nib};",
+      "target": "test"
+    },
+    {
+      "id": "host_stage_nibbles_reversed",
+      "file": "src/project.v",
+      "before": "stage<={nib,stage[63:4]};",
+      "after": "stage<={stage[59:0],nib};",
+      "target": "test"
+    },
+    {
+      "id": "host_rx_nibbles_swapped",
+      "file": "src/project.v",
+      "before": "read_high?rx[7:4]:rx[3:0]",
+      "after": "read_high?rx[3:0]:rx[7:4]",
+      "target": "test"
+    },
+    {
+      "id": "host_oe_not_disabled",
+      "file": "src/project.v",
+      "before": "assign uio_oe=reset_n?oe:8'b0;",
+      "after": "assign uio_oe=oe;",
+      "target": "test"
+    },
+    {
+      "id": "host_start_blocked",
+      "file": "src/project.v",
+      "before": "begin start<=1;done_sticky<=0;end",
+      "after": "begin start<=0;done_sticky<=0;end",
+      "target": "test"
+    }
+  ]
+}

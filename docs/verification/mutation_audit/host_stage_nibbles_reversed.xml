@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test" errors="0" failures="4" skipped="0" tests="4" time="0.224" timestamp="2027-01-02T02:56:07.252335+00:00" hostname="mac"><testcase classname="test" name="uart_transmit" time="0.035"><failure message="assert ((0 &amp; 1))&#10; +  where 0 = oe()&#10; +    where oe = &lt;test.Host object at 0x1099852b0&gt;.oe" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 74, in uart_transmit
+    assert h.oe()&amp;1 and (h.gpio()&amp;1)==bit
+AssertionError: assert ((0 &amp; 1))
+ +  where 0 = oe()
+ +    where oe = &lt;test.Host object at 0x1099852b0&gt;.oe
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858567" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="67" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="21360.0" /><property name="sim_time_duration" value="21360.0" /><property name="sim_time_ratio" value="611931.3728423546" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858567
+</system-err></testcase><testcase classname="test" name="uart_receive" time="0.043"><failure message="completion timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 88, in uart_receive
+    await h.done()
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 61, in done
+    raise AssertionError('completion timeout')
+AssertionError: completion timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858567" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="79" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="21360.001" /><property name="sim_time_stop" value="50380.001" /><property name="sim_time_duration" value="29019.999999999996" /><property name="sim_time_ratio" value="671638.7691729731" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858567
+</system-err></testcase><testcase classname="test" name="spi_modes" time="0.052"><failure message="assert (0 &amp; 7) == 7&#10; +  where 0 = oe()&#10; +    where oe = &lt;test.Host object at 0x1099c1a90&gt;.oe" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 100, in spi_modes
+    assert h.oe()&amp;7==7
+AssertionError: assert (0 &amp; 7) == 7
+ +  where 0 = oe()
+ +    where oe = &lt;test.Host object at 0x1099c1a90&gt;.oe
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858567" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="91" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="50380.002" /><property name="sim_time_stop" value="85040.002" /><property name="sim_time_duration" value="34659.99999999999" /><property name="sim_time_ratio" value="663299.0238824033" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858567
+</system-err></testcase><testcase classname="test" name="i2c_byte_ack_and_stretch" time="0.094"><failure message="START must pull SDA low with SCL released&#10;assert (0 &amp; 3) == 1&#10; +  where 0 = oe()&#10; +    where oe = &lt;test.Host object at 0x109907e10&gt;.oe" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 126, in i2c_byte_ack_and_stretch
+    assert h.oe()&amp;3==1, 'START must pull SDA low with SCL released'
+AssertionError: START must pull SDA low with SCL released
+assert (0 &amp; 3) == 1
+ +  where 0 = oe()
+ +    where oe = &lt;test.Host object at 0x109907e10&gt;.oe
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858567" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="120" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="85040.003" /><property name="sim_time_stop" value="146300.003" /><property name="sim_time_duration" value="61260.0" /><property name="sim_time_ratio" value="651924.9264702614" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858567
+</system-err></testcase></testsuite></testsuites>

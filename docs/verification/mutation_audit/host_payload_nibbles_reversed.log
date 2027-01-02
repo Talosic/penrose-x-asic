@@ -1,0 +1,51 @@
+rm -f results.xml
+mkdir -p sim_build/rtl
+/opt/homebrew/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src -f sim_build/rtl/cmds.f  /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src/project.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src/penrose_core.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/penrose_icg_sim.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/study/PENROSE-X/.venv/bin/python3.14
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798858565
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.uart_transmit (1/4)
+ 21520.00ns WARNING  cocotb.regression                  test.uart_transmit failed
+                                                        Traceback (most recent call last):
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 74, in uart_transmit
+                                                            assert h.oe()&1 and (h.gpio()&1)==bit
+                                                        AssertionError: assert ((1 & 1) and (0 & 1) == 1)
+                                                         +  where 1 = oe()
+                                                         +    where oe = <test.Host object at 0x10b9e92b0>.oe
+                                                         +  and   0 = gpio()
+                                                         +    where gpio = <test.Host object at 0x10b9e92b0>.gpio
+ 21520.00ns INFO     cocotb.regression                  running test.uart_receive (2/4)
+ 51340.00ns INFO     cocotb.regression                  test.uart_receive passed
+ 51340.00ns INFO     cocotb.regression                  running test.spi_modes (3/4)
+ 86180.00ns WARNING  cocotb.regression                  test.spi_modes failed
+                                                        Traceback (most recent call last):
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 112, in spi_modes
+                                                            assert (gpio&1)==((tx>>(7-count))&1)
+                                                        AssertionError: assert (2 & 1) == ((165 >> (7 - 0)) & 1)
+ 86180.00ns INFO     cocotb.regression                  running test.i2c_byte_ack_and_stretch (4/4)
+147680.00ns WARNING  cocotb.regression                  test.i2c_byte_ack_and_stretch failed
+                                                        Traceback (most recent call last):
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 143, in i2c_byte_ack_and_stretch
+                                                            if rises<8:assert sda==((tx>>(7-rises))&1)
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError: assert 0 == ((165 >> (7 - 0)) & 1)
+147680.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test.uart_transmit              FAIL       21520.00           0.03     624296.65  **
+                                                        ** test.uart_receive               PASS       29820.00           0.04     688151.87  **
+                                                        ** test.spi_modes                  FAIL       34840.00           0.05     658175.52  **
+                                                        ** test.i2c_byte_ack_and_stretch   FAIL       61500.00           0.10     635416.73  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=4 PASS=1 FAIL=3 SKIP=0              147680.00           0.23     640908.84  **
+                                                        ***************************************************************************************
+FST info: dumpfile tb.fst opened for output.
+make: *** [results.xml] Error 3

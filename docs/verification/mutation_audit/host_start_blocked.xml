@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test" errors="0" failures="4" skipped="0" tests="4" time="0.209" timestamp="2027-01-02T02:56:11.080684+00:00" hostname="mac"><testcase classname="test" name="uart_transmit" time="0.034"><failure message="start timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 71, in uart_transmit
+    await h.start(value);await h.tick()
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 54, in start
+    raise AssertionError('start timeout')
+AssertionError: start timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858571" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="67" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="21560.0" /><property name="sim_time_duration" value="21560.0" /><property name="sim_time_ratio" value="640629.1329379497" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858571
+</system-err></testcase><testcase classname="test" name="uart_receive" time="0.032"><failure message="start timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 84, in uart_receive
+    await h.start();await h.tick(4)
+    ^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 54, in start
+    raise AssertionError('start timeout')
+AssertionError: start timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858571" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="79" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="21560.001" /><property name="sim_time_stop" value="43120.001" /><property name="sim_time_duration" value="21559.999999999996" /><property name="sim_time_ratio" value="673919.3439814989" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858571
+</system-err></testcase><testcase classname="test" name="spi_modes" time="0.052"><failure message="start timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 99, in spi_modes
+    await h.start(tx);await h.tick()
+    ^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 54, in start
+    raise AssertionError('start timeout')
+AssertionError: start timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858571" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="91" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="43120.002" /><property name="sim_time_stop" value="77980.002" /><property name="sim_time_duration" value="34859.99999999999" /><property name="sim_time_ratio" value="667862.9958987145" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858571
+</system-err></testcase><testcase classname="test" name="i2c_byte_ack_and_stretch" time="0.091"><failure message="start timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 125, in i2c_byte_ack_and_stretch
+    await h.start(tx);await h.tick()
+    ^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 54, in start
+    raise AssertionError('start timeout')
+AssertionError: start timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858571" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="120" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="77980.003" /><property name="sim_time_stop" value="139440.003" /><property name="sim_time_duration" value="61460.0" /><property name="sim_time_ratio" value="677081.3514963789" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858571
+</system-err></testcase></testsuite></testsuites>

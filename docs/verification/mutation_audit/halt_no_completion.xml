@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test" errors="0" failures="4" skipped="0" tests="4" time="0.262" timestamp="2027-01-02T02:55:37.757541+00:00" hostname="mac"><testcase classname="test" name="uart_transmit" time="0.043"><failure message="completion timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 76, in uart_transmit
+    await h.done()
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 61, in done
+    raise AssertionError('completion timeout')
+AssertionError: completion timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858537" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="67" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="28960.0" /><property name="sim_time_duration" value="28960.0" /><property name="sim_time_ratio" value="670860.829497649" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858537
+</system-err></testcase><testcase classname="test" name="uart_receive" time="0.042"><failure message="completion timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 88, in uart_receive
+    await h.done()
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 61, in done
+    raise AssertionError('completion timeout')
+AssertionError: completion timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858537" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="79" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="28960.001" /><property name="sim_time_stop" value="57980.001" /><property name="sim_time_duration" value="29019.999999999996" /><property name="sim_time_ratio" value="683992.3519369448" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858537
+</system-err></testcase><testcase classname="test" name="spi_modes" time="0.065"><failure message="completion timeout" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 117, in spi_modes
+    await h.done()
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 61, in done
+    raise AssertionError('completion timeout')
+AssertionError: completion timeout
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858537" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="91" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="57980.002" /><property name="sim_time_stop" value="101220.002" /><property name="sim_time_duration" value="43239.99999999999" /><property name="sim_time_ratio" value="663159.6708066864" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858537
+</system-err></testcase><testcase classname="test" name="i2c_byte_ack_and_stretch" time="0.111"><failure message="assert ((128 &amp; 32))&#10; +  where 128 = status()&#10; +    where status = &lt;test.Host object at 0x10c358050&gt;.status" type="AssertionError">Traceback (most recent call last):
+  File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py", line 149, in i2c_byte_ack_and_stretch
+    assert h.status()&amp;0x20 and not h.status()&amp;0x10
+AssertionError: assert ((128 &amp; 32))
+ +  where 128 = status()
+ +    where status = &lt;test.Host object at 0x10c358050&gt;.status
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798858537" /><property name="file" value="/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test.py" /><property name="line" value="120" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="101220.003" /><property name="sim_time_stop" value="174480.003" /><property name="sim_time_duration" value="73260.0" /><property name="sim_time_ratio" value="658868.7462551964" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798858537
+</system-err></testcase></testsuite></testsuites>

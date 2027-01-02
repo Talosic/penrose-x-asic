@@ -1,0 +1,42 @@
+rm -f results.xml
+mkdir -p sim_build/rtl
+/opt/homebrew/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src -f sim_build/rtl/cmds.f  /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src/project.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/../src/penrose_core.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/penrose_icg_sim.v /private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_final_challenge COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/study/PENROSE-X/.venv/bin/python3.14
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798858497
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_final_challenge.generated_programs_against_reference (1/3)
+ 66220.00ns WARNING  cocotb.regression                  test_final_challenge.generated_programs_against_reference failed
+                                                        Traceback (most recent call last):
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_final_challenge.py", line 152, in generated_programs_against_reference
+                                                            c, s = await run_case(h, program, payload, pins, (i, j))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/private/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/penrose-mut-3hzv5wn7/test/test_final_challenge.py", line 135, in run_case
+                                                            assert (h.gpio(), h.oe()) == (gpio, oe), (
+                                                                label, pc, op, offset, (h.gpio(), h.oe()), (gpio, oe))
+                                                        AssertionError: ((0, 1), 2, 'tx_msb', 0, (190, 249), (188, 249))
+                                                        assert (190, 249) == (188, 249)
+ 66220.00ns INFO     cocotb.regression                  running test_final_challenge.timer_boundaries (2/3)
+2736560.00ns INFO     cocotb.tb                          Six exact timer durations checked, including 65536 cycles
+2736560.00ns INFO     cocotb.regression                  test_final_challenge.timer_boundaries passed
+2736560.00ns INFO     cocotb.regression                  running test_final_challenge.malformed_descriptor_releases_outputs (3/3)
+2755200.00ns INFO     cocotb.tb                          Four malformed descriptor encodings rejected; outputs released
+2755200.00ns INFO     cocotb.regression                  test_final_challenge.malformed_descriptor_releases_outputs passed
+2755200.00ns INFO     cocotb.regression                  ********************************************************************************************************************
+                                                        ** TEST                                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************************
+                                                        ** test_final_challenge.generated_programs_against_reference    FAIL       66220.00           0.10     650652.81  **
+                                                        ** test_final_challenge.timer_boundaries                        PASS     2670340.00           4.39     608192.53  **
+                                                        ** test_final_challenge.malformed_descriptor_releases_outputs   PASS       18640.00           0.03     694672.42  **
+                                                        ********************************************************************************************************************
+                                                        ** TESTS=3 PASS=2 FAIL=1 SKIP=0                                          2755200.00           4.52     609429.12  **
+                                                        ********************************************************************************************************************
+FST info: dumpfile tb.fst opened for output.
+make: *** [results.xml] Error 1
