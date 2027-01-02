@@ -1,0 +1,8 @@
+PASS 256 generated timed graphs, each 40 -> 22 descriptors
+PASS all 12 opcodes, both branch outcomes, long hold split, rounding tie
+PASS cyclic quotient (safety/trace preservation only)
+PASS 1408 single-bit serialized descriptor corruptions rejected
+PASS 2947 single-bit canonical host-record corruptions rejected
+PASS corrupted mapping and entry address rejected
+{"descriptor_bit_flips": 1408, "graphs": 258, "host_record_bit_flips": 2947, "opcodes": 12, "segment_obligations": 10256}
+PASS: independent refinement checks
