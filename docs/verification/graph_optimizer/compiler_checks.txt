@@ -1,0 +1,6 @@
+PASS 256 generated timed graphs: 40 virtual states -> 22 physical descriptors
+PASS original compiler rejects 40-state input; quotient fits without RTL changes
+PASS four certificate tampering cases rejected
+PASS invalid edge, unsupported phase schedule and physical capacity overflow rejected
+PASS cyclic graph quotient; no liveness or termination claim
+PASS archived example and certificate reproducible

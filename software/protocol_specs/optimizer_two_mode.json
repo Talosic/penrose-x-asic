@@ -1,0 +1,377 @@
+{
+  "clock_hz": 50000000,
+  "pins": {
+    "clock": 0,
+    "data": 1,
+    "mode": 2,
+    "select": 3
+  },
+  "states": [
+    {
+      "name": "initialize",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "clock": 0,
+        "data": 0,
+        "mode": 0
+      }
+    },
+    {
+      "name": "choose",
+      "action": "branch",
+      "ticks": 4,
+      "pin": "select",
+      "true": "b_marker",
+      "false": "a_marker"
+    },
+    {
+      "name": "a_marker",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "mode": 0
+      },
+      "next": "a_bit0"
+    },
+    {
+      "name": "a_bit0",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "a_rise0",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "a_bit1"
+    },
+    {
+      "name": "a_bit1",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "a_rise1",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "a_bit2"
+    },
+    {
+      "name": "a_bit2",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "a_rise2",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "a_bit3"
+    },
+    {
+      "name": "a_bit3",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "a_rise3",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "a_bit4"
+    },
+    {
+      "name": "a_bit4",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "a_rise4",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "a_bit5"
+    },
+    {
+      "name": "a_bit5",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "a_rise5",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "a_bit6"
+    },
+    {
+      "name": "a_bit6",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "a_rise6",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "a_bit7"
+    },
+    {
+      "name": "a_bit7",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "a_rise7",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "a_end"
+    },
+    {
+      "name": "a_end",
+      "action": "drive",
+      "ticks": 4,
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "a_halt",
+      "action": "halt",
+      "ticks": 1
+    },
+    {
+      "name": "b_marker",
+      "action": "drive",
+      "ticks": 8,
+      "drive": {
+        "mode": 1
+      },
+      "next": "b_bit0"
+    },
+    {
+      "name": "b_bit0",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "b_rise0",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "b_bit1"
+    },
+    {
+      "name": "b_bit1",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "b_rise1",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "b_bit2"
+    },
+    {
+      "name": "b_bit2",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "b_rise2",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "b_bit3"
+    },
+    {
+      "name": "b_bit3",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "b_rise3",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "b_bit4"
+    },
+    {
+      "name": "b_bit4",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "b_rise4",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "b_bit5"
+    },
+    {
+      "name": "b_bit5",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "b_rise5",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "b_bit6"
+    },
+    {
+      "name": "b_bit6",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "b_rise6",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "b_bit7"
+    },
+    {
+      "name": "b_bit7",
+      "action": "shift_out",
+      "ticks": 9,
+      "pin": "data",
+      "order": "msb",
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "b_rise7",
+      "action": "drive",
+      "ticks": 6,
+      "drive": {
+        "clock": 1
+      },
+      "next": "b_end"
+    },
+    {
+      "name": "b_end",
+      "action": "drive",
+      "ticks": 4,
+      "drive": {
+        "clock": 0
+      }
+    },
+    {
+      "name": "b_halt",
+      "action": "halt",
+      "ticks": 1
+    }
+  ]
+}
