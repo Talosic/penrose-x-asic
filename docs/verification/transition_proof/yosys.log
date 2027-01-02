@@ -1,0 +1,1403 @@
+
+-- Running command `
+read_verilog -formal -sv test/penrose_icg_sim.v /var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv formal/penrose_formal_top.sv
+prep -top penrose_formal_top
+flatten
+memory_map
+clk2fflogic
+opt
+write_smt2 -wires /var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/model.smt2
+' --
+
+1. Executing Verilog-2005 frontend: test/penrose_icg_sim.v
+Parsing formal SystemVerilog input from `test/penrose_icg_sim.v' to AST representation.
+Generating RTLIL representation for module `\sg13cmos5l_lgcp_1'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv
+Parsing formal SystemVerilog input from `/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv' to AST representation.
+Generating RTLIL representation for module `\penrose_temporal'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: formal/penrose_formal_top.sv
+Parsing formal SystemVerilog input from `formal/penrose_formal_top.sv' to AST representation.
+Generating RTLIL representation for module `\penrose_formal_top'.
+Successfully finished Verilog frontend.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \penrose_formal_top
+Used module:     \penrose_temporal
+Used module:         \sg13cmos5l_lgcp_1
+Parameter \LATCH = 1
+Parameter \SYNC = 1
+
+4.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\penrose_temporal'.
+Parameter \LATCH = 1
+Parameter \SYNC = 1
+Generating RTLIL representation for module `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Warning: Replacing memory \mem with list of registers. See /var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29
+
+4.1.3. Analyzing design hierarchy..
+Top module:  \penrose_formal_top
+Used module:     $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal
+Used module:         \sg13cmos5l_lgcp_1
+
+4.1.4. Analyzing design hierarchy..
+Top module:  \penrose_formal_top
+Used module:     $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal
+Used module:         \sg13cmos5l_lgcp_1
+Removing unused module `\penrose_temporal'.
+Removed 1 unused modules.
+Module penrose_formal_top directly or indirectly contains formal properties -> setting "keep" attribute.
+Module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:46$proc$1238 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:46$proc$1238 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:40$proc$1236 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1228 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1220 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1212 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1204 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1196 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1188 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1180 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1172 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1164 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1156 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1148 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1140 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1132 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1124 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1116 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1108 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1100 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1092 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1084 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1076 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1068 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1060 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1052 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1044 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1036 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1028 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1020 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1012 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1004 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$996 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$988 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$980 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 26 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 8 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 2 switch rules as full_case in process $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:65$proc$571 in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Marked 1 switch rules as full_case in process $test/penrose_icg_sim.v:5$proc$1 in module sg13cmos5l_lgcp_1.
+Removed a total of 1 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 21 redundant assignments.
+Promoted 99 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\penrose_formal_top.$formal/penrose_formal_top.sv:5$proc$506'.
+  Set init value: \phase = 4'0000
+Found init rule in `\penrose_formal_top.$formal/penrose_formal_top.sv:4$proc$505'.
+  Set init value: \clk = 1'0
+Found init rule in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:107$proc$1241'.
+  Set init value: \ref_past_valid = 1'0
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~78 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\penrose_formal_top.$formal/penrose_formal_top.sv:5$proc$506'.
+Creating decoders for process `\penrose_formal_top.$formal/penrose_formal_top.sv:4$proc$505'.
+Creating decoders for process `\penrose_formal_top.$formal/penrose_formal_top.sv:12$proc$495'.
+     1/3: $formal/penrose_formal_top.sv:17$assume$503_EN
+     2/3: $formal/penrose_formal_top.sv:15$assume$501_EN
+     3/3: $0\phase[3:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:107$proc$1241'.
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:46$proc$1238'.
+     1/1: $1$mem2reg_rd$\mem$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:46$531_DATA[63:0]$1240
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:40$proc$1236'.
+     1/2: $0\sync_inputs.pin_sync[7:0]
+     2/2: $0\sync_inputs.meta[7:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1228'.
+     1/1: $1\mem[31][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1220'.
+     1/1: $1\mem[30][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1212'.
+     1/1: $1\mem[29][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1204'.
+     1/1: $1\mem[28][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1196'.
+     1/1: $1\mem[27][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1188'.
+     1/1: $1\mem[26][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1180'.
+     1/1: $1\mem[25][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1172'.
+     1/1: $1\mem[24][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1164'.
+     1/1: $1\mem[23][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1156'.
+     1/1: $1\mem[22][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1148'.
+     1/1: $1\mem[21][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1140'.
+     1/1: $1\mem[20][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1132'.
+     1/1: $1\mem[19][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1124'.
+     1/1: $1\mem[18][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1116'.
+     1/1: $1\mem[17][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1108'.
+     1/1: $1\mem[16][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1100'.
+     1/1: $1\mem[15][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1092'.
+     1/1: $1\mem[14][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1084'.
+     1/1: $1\mem[13][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1076'.
+     1/1: $1\mem[12][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1068'.
+     1/1: $1\mem[11][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1060'.
+     1/1: $1\mem[10][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1052'.
+     1/1: $1\mem[9][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1044'.
+     1/1: $1\mem[8][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1036'.
+     1/1: $1\mem[7][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1028'.
+     1/1: $1\mem[6][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1020'.
+     1/1: $1\mem[5][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1012'.
+     1/1: $1\mem[4][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1004'.
+     1/1: $1\mem[3][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$996'.
+     1/1: $1\mem[2][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$988'.
+     1/1: $1\mem[1][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$980'.
+     1/1: $1\mem[0][63:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+     1/10: $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:259$assert$907_EN
+     2/10: $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:258$assert$905_EN
+     3/10: $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:257$assert$903_EN
+     4/10: $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:256$assert$901_EN
+     5/10: $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:255$assert$899_EN
+     6/10: $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:254$assert$897_EN
+     7/10: $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:253$assert$895_EN
+     8/10: $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:252$assert$893_EN
+     9/10: $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:251$assert$891_EN
+    10/10: $/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:250$assert$889_EN
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+     1/130: $9\ref_pc[4:0]
+     2/130: $8\ref_pc[4:0]
+     3/130: $7\ref_pc[4:0]
+     4/130: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:233$520[2:0]$819
+     5/130: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:232$519[2:0]$818
+     6/130: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:219$518[2:0]$817
+     7/130: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:218$517[2:0]$816
+     8/130: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:205$516[2:0]$815
+     9/130: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:200$515[2:0]$814
+    10/130: $7\ref_done[0:0]
+    11/130: $7\ref_busy[0:0]
+    12/130: $15\ref_oe[7:0]
+    13/130: $15\ref_gpio[7:0]
+    14/130: $7\ref_rx[7:0]
+    15/130: $7\ref_tx[7:0]
+    16/130: $14\ref_oe[7:7]
+    17/130: $14\ref_gpio[7:7]
+    18/130: $13\ref_oe[6:6]
+    19/130: $13\ref_gpio[6:6]
+    20/130: $12\ref_oe[5:5]
+    21/130: $12\ref_gpio[5:5]
+    22/130: $11\ref_oe[4:4]
+    23/130: $11\ref_gpio[4:4]
+    24/130: $10\ref_oe[3:3]
+    25/130: $10\ref_gpio[3:3]
+    26/130: $9\ref_oe[2:2]
+    27/130: $9\ref_gpio[2:2]
+    28/130: $8\ref_oe[1:1]
+    29/130: $8\ref_gpio[1:1]
+    30/130: $7\ref_oe[0:0]
+    31/130: $7\ref_gpio[0:0]
+    32/130: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:233$520[2:0]$813
+    33/130: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:232$519[2:0]$812
+    34/130: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:219$518[2:0]$811
+    35/130: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:218$517[2:0]$810
+    36/130: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:205$516[2:0]$809
+    37/130: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:200$515[2:0]$808
+    38/130: $6\ref_done[0:0]
+    39/130: $6\ref_busy[0:0]
+    40/130: $6\ref_oe[7:0]
+    41/130: $6\ref_gpio[7:0]
+    42/130: $6\ref_rx[7:0]
+    43/130: $6\ref_tx[7:0]
+    44/130: $6\ref_pc[4:0]
+    45/130: $6\ref_i[31:0]
+    46/130: $6\ref_timer[15:0]
+    47/130: $5\ref_oe[7:0]
+    48/130: $5\ref_fault[0:0]
+    49/130: $5\ref_busy[0:0]
+    50/130: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:233$520[2:0]$807
+    51/130: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:232$519[2:0]$806
+    52/130: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:219$518[2:0]$805
+    53/130: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:218$517[2:0]$804
+    54/130: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:205$516[2:0]$803
+    55/130: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:200$515[2:0]$802
+    56/130: $5\ref_i[31:0]
+    57/130: $5\ref_done[0:0]
+    58/130: $5\ref_gpio[7:0]
+    59/130: $5\ref_rx[7:0]
+    60/130: $5\ref_tx[7:0]
+    61/130: $5\ref_timer[15:0]
+    62/130: $5\ref_pc[4:0]
+    63/130: $4\ref_timer[15:0]
+    64/130: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:233$520[2:0]$799
+    65/130: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:232$519[2:0]$798
+    66/130: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:219$518[2:0]$797
+    67/130: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:218$517[2:0]$796
+    68/130: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:205$516[2:0]$795
+    69/130: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:200$515[2:0]$794
+    70/130: $4\ref_i[31:0]
+    71/130: $4\ref_fault[0:0]
+    72/130: $4\ref_done[0:0]
+    73/130: $4\ref_busy[0:0]
+    74/130: $4\ref_oe[7:0]
+    75/130: $4\ref_gpio[7:0]
+    76/130: $4\ref_rx[7:0]
+    77/130: $4\ref_tx[7:0]
+    78/130: $4\ref_pc[4:0]
+    79/130: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:233$520[2:0]$792
+    80/130: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:232$519[2:0]$791
+    81/130: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:219$518[2:0]$790
+    82/130: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:218$517[2:0]$789
+    83/130: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:205$516[2:0]$788
+    84/130: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:200$515[2:0]$787
+    85/130: $3\ref_i[31:0]
+    86/130: $3\ref_fault[0:0]
+    87/130: $3\ref_done[0:0]
+    88/130: $3\ref_busy[0:0]
+    89/130: $3\ref_oe[7:0]
+    90/130: $3\ref_gpio[7:0]
+    91/130: $3\ref_rx[7:0]
+    92/130: $3\ref_tx[7:0]
+    93/130: $3\ref_timer[15:0]
+    94/130: $3\ref_pc[4:0]
+    95/130: $2\ref_rx[7:0]
+    96/130: $2\ref_tx[7:0]
+    97/130: $2\ref_timer[15:0]
+    98/130: $2\ref_pc[4:0]
+    99/130: $2\ref_fault[0:0]
+   100/130: $2\ref_busy[0:0]
+   101/130: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:233$520[2:0]$786
+   102/130: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:232$519[2:0]$785
+   103/130: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:219$518[2:0]$784
+   104/130: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:218$517[2:0]$783
+   105/130: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:205$516[2:0]$782
+   106/130: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:200$515[2:0]$781
+   107/130: $2\ref_i[31:0]
+   108/130: $2\ref_done[0:0]
+   109/130: $2\ref_oe[7:0]
+   110/130: $2\ref_gpio[7:0]
+   111/130: $2\ref_loaded[31:0]
+   112/130: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:160$514[4:0]$769
+   113/130: $1\ref_fault[0:0]
+   114/130: $1\ref_busy[0:0]
+   115/130: $1\ref_oe[7:0]
+   116/130: $1\ref_gpio[7:0]
+   117/130: $1\ref_rx[7:0]
+   118/130: $1\ref_tx[7:0]
+   119/130: $1\ref_timer[15:0]
+   120/130: $1\ref_pc[4:0]
+   121/130: $1\ref_loaded[31:0]
+   122/130: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:233$520[2:0]$766
+   123/130: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:232$519[2:0]$765
+   124/130: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:219$518[2:0]$764
+   125/130: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:218$517[2:0]$763
+   126/130: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:205$516[2:0]$762
+   127/130: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:200$515[2:0]$761
+   128/130: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:160$514[4:0]$760
+   129/130: $1\ref_i[31:0]
+   130/130: $1\ref_done[0:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+     1/66: $7$lookahead\oe$579[7:0]$683
+     2/66: $7$lookahead\gpio$578[7:0]$682
+     3/66: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$513[2:0]$681
+     4/66: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$512[2:0]$680
+     5/66: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$511[2:0]$679
+     6/66: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$510[2:0]$678
+     7/66: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:92$509[2:0]$677
+     8/66: $7$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:91$508[2:0]$676
+     9/66: $6$lookahead\oe$579[7:0]$667
+    10/66: $6$lookahead\gpio$578[7:0]$666
+    11/66: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$513[2:0]$665
+    12/66: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$512[2:0]$664
+    13/66: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$511[2:0]$663
+    14/66: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$510[2:0]$662
+    15/66: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:92$509[2:0]$661
+    16/66: $6$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:91$508[2:0]$660
+    17/66: $5$lookahead\oe$579[7:0]$653
+    18/66: $5$lookahead\gpio$578[7:0]$652
+    19/66: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$513[2:0]$651
+    20/66: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$512[2:0]$650
+    21/66: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$511[2:0]$649
+    22/66: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$510[2:0]$648
+    23/66: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:92$509[2:0]$647
+    24/66: $5$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:91$508[2:0]$646
+    25/66: $4$lookahead\oe$579[7:0]$639
+    26/66: $4$lookahead\gpio$578[7:0]$638
+    27/66: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$513[2:0]$637
+    28/66: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$512[2:0]$636
+    29/66: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$511[2:0]$635
+    30/66: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$510[2:0]$634
+    31/66: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:92$509[2:0]$633
+    32/66: $4$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:91$508[2:0]$632
+    33/66: $3$lookahead\oe$579[7:0]$630
+    34/66: $3$lookahead\gpio$578[7:0]$629
+    35/66: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$513[2:0]$628
+    36/66: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$512[2:0]$627
+    37/66: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$511[2:0]$626
+    38/66: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$510[2:0]$625
+    39/66: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:92$509[2:0]$624
+    40/66: $3$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:91$508[2:0]$623
+    41/66: $2$lookahead\oe$579[7:0]$622
+    42/66: $2$lookahead\gpio$578[7:0]$621
+    43/66: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$513[2:0]$620
+    44/66: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$512[2:0]$619
+    45/66: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$511[2:0]$618
+    46/66: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$510[2:0]$617
+    47/66: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:92$509[2:0]$616
+    48/66: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:91$508[2:0]$615
+    49/66: $2$lookahead\loaded$577[31:0]$603
+    50/66: $2$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:76$507[4:0]$602
+    51/66: $0\done[0:0]
+    52/66: $1$lookahead\oe$579[7:0]$601
+    53/66: $1$lookahead\gpio$578[7:0]$600
+    54/66: $1$lookahead\loaded$577[31:0]$599
+    55/66: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$513[2:0]$598
+    56/66: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$512[2:0]$597
+    57/66: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$511[2:0]$596
+    58/66: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$510[2:0]$595
+    59/66: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:92$509[2:0]$594
+    60/66: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:91$508[2:0]$593
+    61/66: $1$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:76$507[4:0]$592
+    62/66: $0\tx[7:0]
+    63/66: $0\pc[4:0]
+    64/66: $0\fault[0:0]
+    65/66: $0\busy[0:0]
+    66/66: $0\rx[7:0]
+Creating decoders for process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:65$proc$571'.
+     1/1: $0\timer[15:0]
+Creating decoders for process `\sg13cmos5l_lgcp_1.$test/penrose_icg_sim.v:5$proc$1'.
+     1/1: $1\held[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$mem2reg_rd$\mem$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:46$531_DATA' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:46$proc$1238'.
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[31]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1228': $auto$proc_dlatch.cc:691:proc_dlatch$3988
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[30]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1220': $auto$proc_dlatch.cc:691:proc_dlatch$3999
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[29]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1212': $auto$proc_dlatch.cc:691:proc_dlatch$4010
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[28]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1204': $auto$proc_dlatch.cc:691:proc_dlatch$4021
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[27]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1196': $auto$proc_dlatch.cc:691:proc_dlatch$4032
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[26]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1188': $auto$proc_dlatch.cc:691:proc_dlatch$4043
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[25]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1180': $auto$proc_dlatch.cc:691:proc_dlatch$4054
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[24]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1172': $auto$proc_dlatch.cc:691:proc_dlatch$4065
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[23]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1164': $auto$proc_dlatch.cc:691:proc_dlatch$4076
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[22]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1156': $auto$proc_dlatch.cc:691:proc_dlatch$4087
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[21]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1148': $auto$proc_dlatch.cc:691:proc_dlatch$4098
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[20]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1140': $auto$proc_dlatch.cc:691:proc_dlatch$4109
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[19]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1132': $auto$proc_dlatch.cc:691:proc_dlatch$4120
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[18]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1124': $auto$proc_dlatch.cc:691:proc_dlatch$4131
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[17]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1116': $auto$proc_dlatch.cc:691:proc_dlatch$4142
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[16]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1108': $auto$proc_dlatch.cc:691:proc_dlatch$4153
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[15]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1100': $auto$proc_dlatch.cc:691:proc_dlatch$4164
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[14]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1092': $auto$proc_dlatch.cc:691:proc_dlatch$4175
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[13]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1084': $auto$proc_dlatch.cc:691:proc_dlatch$4186
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[12]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1076': $auto$proc_dlatch.cc:691:proc_dlatch$4197
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[11]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1068': $auto$proc_dlatch.cc:691:proc_dlatch$4208
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[10]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1060': $auto$proc_dlatch.cc:691:proc_dlatch$4219
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[9]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1052': $auto$proc_dlatch.cc:691:proc_dlatch$4230
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[8]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1044': $auto$proc_dlatch.cc:691:proc_dlatch$4241
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[7]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1036': $auto$proc_dlatch.cc:691:proc_dlatch$4252
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[6]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1028': $auto$proc_dlatch.cc:691:proc_dlatch$4263
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[5]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1020': $auto$proc_dlatch.cc:691:proc_dlatch$4274
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[4]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1012': $auto$proc_dlatch.cc:691:proc_dlatch$4285
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[3]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1004': $auto$proc_dlatch.cc:691:proc_dlatch$4296
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[2]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$996': $auto$proc_dlatch.cc:691:proc_dlatch$4307
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[1]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$988': $auto$proc_dlatch.cc:691:proc_dlatch$4318
+Warning: Latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\mem[0]' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$980': $auto$proc_dlatch.cc:691:proc_dlatch$4329
+No latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\ref_loaded' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+No latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\ref_pc' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+No latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\ref_timer' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+No latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\ref_tx' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+No latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\ref_rx' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+No latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\ref_gpio' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+No latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\ref_oe' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+No latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\ref_busy' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+No latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\ref_done' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+No latch inferred for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\ref_fault' from process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+Warning: Latch inferred for signal `\sg13cmos5l_lgcp_1.\held' from process `\sg13cmos5l_lgcp_1.$test/penrose_icg_sim.v:5$proc$1': $auto$proc_dlatch.cc:691:proc_dlatch$4340
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\penrose_formal_top.\clk' using process `\penrose_formal_top.$formal/penrose_formal_top.sv:12$proc$495'.
+  created $ff cell `$procdff$4341' with global clock.
+Creating register for signal `\penrose_formal_top.\phase' using process `\penrose_formal_top.$formal/penrose_formal_top.sv:12$proc$495'.
+  created $ff cell `$procdff$4342' with global clock.
+Creating register for signal `\penrose_formal_top.$past$formal/penrose_formal_top.sv:17$487$0' using process `\penrose_formal_top.$formal/penrose_formal_top.sv:12$proc$495'.
+  created $ff cell `$procdff$4343' with global clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\sync_inputs.meta' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:40$proc$1236'.
+  created $dff cell `$procdff$4344' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\sync_inputs.pin_sync' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:40$proc$1236'.
+  created $dff cell `$procdff$4345' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\ref_past_valid' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+  created $dff cell `$procdff$4346' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:250$521$0' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+  created $dff cell `$procdff$4347' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:251$522$0' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+  created $dff cell `$procdff$4348' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:252$523$0' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+  created $dff cell `$procdff$4349' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:253$524$0' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+  created $dff cell `$procdff$4350' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:254$525$0' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+  created $dff cell `$procdff$4351' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:255$526$0' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+  created $dff cell `$procdff$4352' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:256$527$0' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+  created $dff cell `$procdff$4353' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:257$528$0' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+  created $dff cell `$procdff$4354' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:258$529$0' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+  created $dff cell `$procdff$4355' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:259$530$0' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+  created $dff cell `$procdff$4356' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\gpio' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4357' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\oe' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4358' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\rx' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4359' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\busy' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4360' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\done' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4361' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\fault' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4362' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\loaded' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4363' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\pc' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4364' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\tx' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4365' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:76$507' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4366' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:91$508' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4367' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:92$509' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4368' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$510' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4369' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:95$511' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4370' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$512' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4371' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$bitselwrite$pos$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:96$513' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4372' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$lookahead\loaded$577' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4373' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$lookahead\gpio$578' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4374' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$lookahead\oe$579' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+  created $dff cell `$procdff$4375' with positive edge clock.
+Creating register for signal `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.\timer' using process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:65$proc$571'.
+  created $dff cell `$procdff$4376' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `penrose_formal_top.$formal/penrose_formal_top.sv:5$proc$506'.
+Removing empty process `penrose_formal_top.$formal/penrose_formal_top.sv:4$proc$505'.
+Found and cleaned up 3 empty switches in `\penrose_formal_top.$formal/penrose_formal_top.sv:12$proc$495'.
+Removing empty process `penrose_formal_top.$formal/penrose_formal_top.sv:12$proc$495'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:107$proc$1241'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:46$proc$1238'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:46$proc$1238'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:40$proc$1236'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:40$proc$1236'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1228'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1228'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1220'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1220'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1212'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1212'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1204'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1204'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1196'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1196'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1188'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1188'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1180'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1180'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1172'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1172'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1164'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1164'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1156'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1156'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1148'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1148'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1140'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1140'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1132'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1132'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1124'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1124'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1116'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1116'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1108'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1108'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1100'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1100'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1092'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1092'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1084'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1084'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1076'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1076'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1068'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1068'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1060'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1060'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1052'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1052'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1044'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1044'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1036'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1036'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1028'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1028'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1020'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1020'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1012'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1012'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1004'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$1004'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$996'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$996'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$988'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$988'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$980'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$proc$980'.
+Found and cleaned up 1 empty switch in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:245$proc$878'.
+Found and cleaned up 26 empty switches in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:133$proc$751'.
+Found and cleaned up 10 empty switches in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:70$proc$580'.
+Found and cleaned up 3 empty switches in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:65$proc$571'.
+Removing empty process `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:65$proc$571'.
+Found and cleaned up 1 empty switch in `\sg13cmos5l_lgcp_1.$test/penrose_icg_sim.v:5$proc$1'.
+Removing empty process `sg13cmos5l_lgcp_1.$test/penrose_icg_sim.v:5$proc$1'.
+Cleaned up 78 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module penrose_formal_top.
+Optimizing module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+<suppressed ~509 debug messages>
+Optimizing module sg13cmos5l_lgcp_1.
+<suppressed ~7 debug messages>
+
+4.3. Executing FUTURE pass.
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module penrose_formal_top.
+Optimizing module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Optimizing module sg13cmos5l_lgcp_1.
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module penrose_formal_top...
+Checking module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal...
+Checking module sg13cmos5l_lgcp_1...
+Found and reported 0 problems.
+
+4.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \penrose_formal_top..
+Finding unused cells or wires in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal..
+Finding unused cells or wires in module \sg13cmos5l_lgcp_1..
+Removed 427 unused cells and 1835 unused wires.
+<suppressed ~431 debug messages>
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module penrose_formal_top.
+Optimizing module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Optimizing module sg13cmos5l_lgcp_1.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\penrose_formal_top'.
+Computing hashes of 22 cells of `\penrose_formal_top'.
+Finding duplicate cells in `\penrose_formal_top'.
+Finding identical cells in module `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 1124 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 962 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 895 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 846 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 806 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 803 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+<suppressed ~963 debug messages>
+Finding identical cells in module `\sg13cmos5l_lgcp_1'.
+Computing hashes of 2 cells of `\sg13cmos5l_lgcp_1'.
+Finding duplicate cells in `\sg13cmos5l_lgcp_1'.
+Removed a total of 321 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \penrose_formal_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$3934: \busy -> 1'0
+      Replacing known input bits on port B of cell $procmux$3932: \busy -> 1'1
+      Replacing known input bits on port A of cell $procmux$3926: \busy -> 1'1
+      Replacing known input bits on port A of cell $procmux$3924: \busy -> 1'1
+      Replacing known input bits on port A of cell $procmux$2890: \busy -> 1'0
+      Replacing known input bits on port B of cell $procmux$2738: \busy -> 1'1
+      Replacing known input bits on port A of cell $procmux$2234: \busy -> 1'1
+      Replacing known input bits on port A of cell $procmux$1656: \busy -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$1768.
+    dead port 1/2 on $mux $procmux$1765.
+    dead port 2/2 on $mux $procmux$1762.
+    dead port 1/2 on $mux $procmux$1760.
+    dead port 2/2 on $mux $procmux$1757.
+    dead port 2/2 on $mux $procmux$1754.
+    dead port 1/2 on $mux $procmux$2884.
+    dead port 2/2 on $mux $procmux$2878.
+    dead port 1/2 on $mux $procmux$2875.
+    dead port 2/2 on $mux $procmux$1744.
+    dead port 1/2 on $mux $procmux$1741.
+    dead port 2/2 on $mux $procmux$1738.
+    dead port 1/2 on $mux $procmux$1736.
+    dead port 2/2 on $mux $procmux$1733.
+    dead port 2/2 on $mux $procmux$1730.
+    dead port 1/2 on $mux $procmux$3469.
+    dead port 2/2 on $mux $procmux$1718.
+    dead port 1/2 on $mux $procmux$1715.
+    dead port 2/2 on $mux $procmux$1712.
+    dead port 1/2 on $mux $procmux$1710.
+    dead port 2/2 on $mux $procmux$1707.
+    dead port 2/2 on $mux $procmux$1704.
+    dead port 2/2 on $mux $procmux$3471.
+    dead port 1/2 on $mux $procmux$3474.
+    dead port 2/2 on $mux $procmux$3477.
+    dead port 2/2 on $mux $procmux$3333.
+    dead port 2/2 on $mux $procmux$1694.
+    dead port 1/2 on $mux $procmux$1691.
+    dead port 2/2 on $mux $procmux$1688.
+    dead port 1/2 on $mux $procmux$1686.
+    dead port 2/2 on $mux $procmux$1683.
+    dead port 2/2 on $mux $procmux$1680.
+    dead port 1/2 on $mux $procmux$3331.
+    dead port 2/2 on $mux $procmux$3160.
+    dead port 2/2 on $mux $procmux$1672.
+    dead port 1/2 on $mux $procmux$1669.
+    dead port 2/2 on $mux $procmux$1666.
+    dead port 1/2 on $mux $procmux$1664.
+    dead port 2/2 on $mux $procmux$1661.
+    dead port 2/2 on $mux $procmux$1658.
+    dead port 1/2 on $mux $procmux$3157.
+    dead port 2/2 on $mux $procmux$1649.
+    dead port 1/2 on $mux $procmux$1646.
+    dead port 2/2 on $mux $procmux$1643.
+    dead port 1/2 on $mux $procmux$1641.
+    dead port 2/2 on $mux $procmux$1638.
+    dead port 2/2 on $mux $procmux$1635.
+    dead port 2/2 on $mux $procmux$3154.
+    dead port 2/2 on $mux $procmux$3456.
+    dead port 2/2 on $mux $procmux$2941.
+    dead port 2/2 on $mux $procmux$3585.
+    dead port 2/2 on $mux $procmux$2968.
+    dead port 1/2 on $mux $procmux$3588.
+    dead port 1/2 on $mux $procmux$3459.
+    dead port 2/2 on $mux $procmux$3591.
+    dead port 2/2 on $mux $procmux$2962.
+    dead port 1/2 on $mux $procmux$2947.
+    dead port 1/2 on $mux $procmux$3310.
+    dead port 2/2 on $mux $procmux$3462.
+    dead port 2/2 on $mux $procmux$2950.
+    dead port 2/2 on $mux $procmux$2974.
+    dead port 2/2 on $mux $procmux$3339.
+    dead port 1/2 on $mux $procmux$3336.
+    dead port 2/2 on $mux $procmux$1481.
+    dead port 1/2 on $mux $procmux$1478.
+    dead port 2/2 on $mux $procmux$1475.
+    dead port 1/2 on $mux $procmux$1473.
+    dead port 2/2 on $mux $procmux$1470.
+    dead port 2/2 on $mux $procmux$1467.
+    dead port 1/2 on $mux $procmux$3152.
+    dead port 1/2 on $mux $procmux$3149.
+    dead port 2/2 on $mux $procmux$1458.
+    dead port 1/2 on $mux $procmux$1455.
+    dead port 2/2 on $mux $procmux$1452.
+    dead port 1/2 on $mux $procmux$1450.
+    dead port 2/2 on $mux $procmux$1447.
+    dead port 2/2 on $mux $procmux$1444.
+    dead port 2/2 on $mux $procmux$1442.
+    dead port 2/2 on $mux $procmux$3146.
+    dead port 2/2 on $mux $procmux$1426.
+    dead port 1/2 on $mux $procmux$1423.
+    dead port 2/2 on $mux $procmux$1420.
+    dead port 1/2 on $mux $procmux$1418.
+    dead port 2/2 on $mux $procmux$1415.
+    dead port 2/2 on $mux $procmux$1412.
+    dead port 2/2 on $mux $procmux$1410.
+    dead port 2/2 on $mux $procmux$2986.
+    dead port 1/2 on $mux $procmux$3454.
+    dead port 2/2 on $mux $procmux$2932.
+    dead port 1/2 on $mux $procmux$2929.
+    dead port 2/2 on $mux $procmux$2923.
+    dead port 2/2 on $mux $procmux$2219.
+    dead port 2/2 on $mux $procmux$2419.
+    dead port 1/2 on $mux $procmux$3669.
+    dead port 1/2 on $mux $procmux$2416.
+    dead port 2/2 on $mux $procmux$3672.
+    dead port 2/2 on $mux $procmux$2413.
+    dead port 1/2 on $mux $procmux$3678.
+    dead port 2/2 on $mux $procmux$3681.
+    dead port 1/2 on $mux $procmux$2411.
+    dead port 2/2 on $mux $procmux$2806.
+    dead port 1/2 on $mux $procmux$2803.
+    dead port 2/2 on $mux $procmux$2800.
+    dead port 2/2 on $mux $procmux$2404.
+    dead port 2/2 on $mux $procmux$2794.
+    dead port 1/2 on $mux $procmux$2401.
+    dead port 1/2 on $mux $procmux$2791.
+    dead port 2/2 on $mux $procmux$2788.
+    dead port 2/2 on $mux $procmux$2398.
+    dead port 2/2 on $mux $procmux$2782.
+    dead port 1/2 on $mux $procmux$2396.
+    dead port 1/2 on $mux $procmux$2779.
+    dead port 2/2 on $mux $procmux$2776.
+    dead port 2/2 on $mux $procmux$2770.
+    dead port 2/2 on $mux $procmux$2389.
+    dead port 1/2 on $mux $procmux$2767.
+    dead port 2/2 on $mux $procmux$2764.
+    dead port 1/2 on $mux $procmux$2386.
+    dead port 2/2 on $mux $procmux$2758.
+    dead port 2/2 on $mux $procmux$2383.
+    dead port 1/2 on $mux $procmux$2755.
+    dead port 2/2 on $mux $procmux$2752.
+    dead port 1/2 on $mux $procmux$2381.
+    dead port 2/2 on $mux $procmux$2746.
+    dead port 1/2 on $mux $procmux$2743.
+    dead port 2/2 on $mux $procmux$2740.
+    dead port 2/2 on $mux $procmux$2887.
+    dead port 2/2 on $mux $procmux$2374.
+    dead port 2/2 on $mux $procmux$2734.
+    dead port 1/2 on $mux $procmux$2371.
+    dead port 1/2 on $mux $procmux$2731.
+    dead port 2/2 on $mux $procmux$2728.
+    dead port 2/2 on $mux $procmux$2368.
+    dead port 2/2 on $mux $procmux$2722.
+    dead port 1/2 on $mux $procmux$2366.
+    dead port 1/2 on $mux $procmux$2719.
+    dead port 2/2 on $mux $procmux$2716.
+    dead port 2/2 on $mux $procmux$2363.
+    dead port 2/2 on $mux $procmux$3135.
+    dead port 1/2 on $mux $procmux$3132.
+    dead port 2/2 on $mux $procmux$3129.
+    dead port 1/2 on $mux $procmux$3127.
+    dead port 1/2 on $mux $procmux$3124.
+    dead port 2/2 on $mux $procmux$3121.
+    dead port 2/2 on $mux $procmux$2905.
+    dead port 1/2 on $mux $procmux$2902.
+    dead port 1/2 on $mux $procmux$3328.
+    dead port 2/2 on $mux $procmux$3321.
+    dead port 2/2 on $mux $procmux$2338.
+    dead port 1/2 on $mux $procmux$3318.
+    dead port 2/2 on $mux $procmux$3315.
+    dead port 1/2 on $mux $procmux$2335.
+    dead port 2/2 on $mux $procmux$3741.
+    dead port 2/2 on $mux $procmux$2332.
+    dead port 2/2 on $mux $procmux$3747.
+    dead port 1/2 on $mux $procmux$2330.
+    dead port 1/2 on $mux $procmux$3313.
+    dead port 2/2 on $mux $procmux$2327.
+    dead port 2/2 on $mux $procmux$3573.
+    dead port 2/2 on $mux $procmux$2320.
+    dead port 2/2 on $mux $procmux$2626.
+    dead port 1/2 on $mux $procmux$2623.
+    dead port 1/2 on $mux $procmux$2317.
+    dead port 2/2 on $mux $procmux$2620.
+    dead port 2/2 on $mux $procmux$2614.
+    dead port 1/2 on $mux $procmux$2611.
+    dead port 2/2 on $mux $procmux$2608.
+    dead port 1/2 on $mux $procmux$2606.
+    dead port 2/2 on $mux $procmux$2314.
+    dead port 2/2 on $mux $procmux$2599.
+    dead port 1/2 on $mux $procmux$2596.
+    dead port 2/2 on $mux $procmux$2593.
+    dead port 1/2 on $mux $procmux$2920.
+    dead port 1/2 on $mux $procmux$2591.
+    dead port 1/2 on $mux $procmux$2312.
+    dead port 2/2 on $mux $procmux$2584.
+    dead port 1/2 on $mux $procmux$2581.
+    dead port 2/2 on $mux $procmux$2309.
+    dead port 2/2 on $mux $procmux$2578.
+    dead port 1/2 on $mux $procmux$2576.
+    dead port 2/2 on $mux $procmux$2302.
+    dead port 2/2 on $mux $procmux$2914.
+    dead port 1/2 on $mux $procmux$2911.
+    dead port 2/2 on $mux $procmux$2569.
+    dead port 1/2 on $mux $procmux$2299.
+    dead port 1/2 on $mux $procmux$2566.
+    dead port 2/2 on $mux $procmux$2563.
+    dead port 1/2 on $mux $procmux$2938.
+    dead port 2/2 on $mux $procmux$2296.
+    dead port 1/2 on $mux $procmux$2561.
+    dead port 2/2 on $mux $procmux$2554.
+    dead port 1/2 on $mux $procmux$2294.
+    dead port 1/2 on $mux $procmux$2551.
+    dead port 2/2 on $mux $procmux$2548.
+    dead port 2/2 on $mux $procmux$2956.
+    dead port 2/2 on $mux $procmux$2291.
+    dead port 1/2 on $mux $procmux$2546.
+    dead port 2/2 on $mux $procmux$2539.
+    dead port 1/2 on $mux $procmux$2536.
+    dead port 2/2 on $mux $procmux$2533.
+    dead port 1/2 on $mux $procmux$2531.
+    dead port 2/2 on $mux $procmux$2284.
+    dead port 1/2 on $mux $procmux$2281.
+    dead port 2/2 on $mux $procmux$2278.
+    dead port 1/2 on $mux $procmux$2276.
+    dead port 2/2 on $mux $procmux$2273.
+    dead port 2/2 on $mux $procmux$3789.
+    dead port 2/2 on $mux $procmux$2266.
+    dead port 1/2 on $mux $procmux$3576.
+    dead port 1/2 on $mux $procmux$2263.
+    dead port 2/2 on $mux $procmux$3579.
+    dead port 2/2 on $mux $procmux$2260.
+    dead port 1/2 on $mux $procmux$2258.
+    dead port 2/2 on $mux $procmux$2255.
+    dead port 2/2 on $mux $procmux$2248.
+    dead port 1/2 on $mux $procmux$2245.
+    dead port 2/2 on $mux $procmux$2242.
+    dead port 2/2 on $mux $procmux$2980.
+    dead port 1/2 on $mux $procmux$2240.
+    dead port 2/2 on $mux $procmux$3052.
+    dead port 2/2 on $mux $procmux$2237.
+    dead port 2/2 on $mux $procmux$3046.
+    dead port 2/2 on $mux $procmux$3040.
+    dead port 2/2 on $mux $procmux$2230.
+    dead port 2/2 on $mux $procmux$3034.
+    dead port 1/2 on $mux $procmux$2227.
+    dead port 2/2 on $mux $procmux$2224.
+    dead port 2/2 on $mux $procmux$2896.
+    dead port 1/2 on $mux $procmux$2893.
+    dead port 1/2 on $mux $procmux$2222.
+Running muxtree optimizer on module \sg13cmos5l_lgcp_1..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 230 multiplexer ports.
+<suppressed ~539 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \penrose_formal_top.
+  Optimizing cells in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+    New ctrl vector for $pmux cell $procmux$3141: { $auto$opt_reduce.cc:137:opt_pmux$4378 $procmux$3144_CMP $procmux$3145_CMP }
+    New ctrl vector for $pmux cell $procmux$1749: { $auto$opt_reduce.cc:137:opt_pmux$4382 $auto$opt_reduce.cc:137:opt_pmux$4380 }
+    New ctrl vector for $pmux cell $procmux$1699: { $auto$opt_reduce.cc:137:opt_pmux$4384 $procmux$3144_CMP $procmux$3145_CMP }
+    New ctrl vector for $pmux cell $procmux$3852: { $auto$opt_reduce.cc:137:opt_pmux$4388 $auto$opt_reduce.cc:137:opt_pmux$4386 }
+  Optimizing cells in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+  Optimizing cells in module \sg13cmos5l_lgcp_1.
+Performed a total of 4 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\penrose_formal_top'.
+Computing hashes of 22 cells of `\penrose_formal_top'.
+Finding duplicate cells in `\penrose_formal_top'.
+Finding identical cells in module `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 579 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 565 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 564 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+<suppressed ~45 debug messages>
+Finding identical cells in module `\sg13cmos5l_lgcp_1'.
+Computing hashes of 2 cells of `\sg13cmos5l_lgcp_1'.
+Finding duplicate cells in `\sg13cmos5l_lgcp_1'.
+Removed a total of 15 cells.
+
+4.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \penrose_formal_top..
+Finding unused cells or wires in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal..
+Finding unused cells or wires in module \sg13cmos5l_lgcp_1..
+Removed 0 unused cells and 564 unused wires.
+<suppressed ~1 debug messages>
+
+4.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module penrose_formal_top.
+Optimizing module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Optimizing module sg13cmos5l_lgcp_1.
+
+4.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \penrose_formal_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \sg13cmos5l_lgcp_1..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~297 debug messages>
+
+4.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \penrose_formal_top.
+  Optimizing cells in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+  Optimizing cells in module \sg13cmos5l_lgcp_1.
+Performed a total of 0 changes.
+
+4.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\penrose_formal_top'.
+Computing hashes of 22 cells of `\penrose_formal_top'.
+Finding duplicate cells in `\penrose_formal_top'.
+Finding identical cells in module `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 564 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding identical cells in module `\sg13cmos5l_lgcp_1'.
+Computing hashes of 2 cells of `\sg13cmos5l_lgcp_1'.
+Finding duplicate cells in `\sg13cmos5l_lgcp_1'.
+Removed a total of 0 cells.
+
+4.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \penrose_formal_top..
+Finding unused cells or wires in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal..
+Finding unused cells or wires in module \sg13cmos5l_lgcp_1..
+
+4.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module penrose_formal_top.
+Optimizing module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Optimizing module sg13cmos5l_lgcp_1.
+
+4.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+4.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell penrose_formal_top.$formal/penrose_formal_top.sv:14$add$499 ($add).
+Removed top 28 bits (of 32) from port Y of cell penrose_formal_top.$formal/penrose_formal_top.sv:14$add$499 ($add).
+Removed top 29 bits (of 32) from port B of cell penrose_formal_top.$formal/penrose_formal_top.sv:15$lt$500 ($lt).
+Removed top 28 bits (of 32) from wire penrose_formal_top.$formal/penrose_formal_top.sv:14$add$499_Y.
+Removed top 28 bits (of 32) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:81$gt$644 ($gt).
+Removed top 3 bits (of 4) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:83$ne$654 ($ne).
+Removed top 2 bits (of 4) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:83$ne$656 ($ne).
+Removed top 28 bits (of 32) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:121$le$736 ($le).
+Converting cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:160$neg$774 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:160$neg$774 ($neg).
+Removed top 15 bits (of 16) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:173$sub$800 ($sub).
+Removed top 1 bits (of 8) from port A of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:210$or$840 ($or).
+Removed top 7 bits (of 8) from mux cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:215$ternary$842 ($mux).
+Removed top 7 bits (of 8) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:214$or$843 ($or).
+Removed top 4 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:229$add$861 ($add).
+Converting cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:233$neg$874 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:233$neg$874 ($neg).
+Removed top 3 bits (of 4) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:284$eq$968 ($eq).
+Removed top 2 bits (of 4) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:287$eq$977 ($eq).
+Removed top 4 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$994 ($eq).
+Removed top 3 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1002 ($eq).
+Removed top 3 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1010 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1018 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1026 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1034 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1042 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1050 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1058 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1066 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1074 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1082 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1090 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1098 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$eq$1106 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1265_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1266_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1267_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1268_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1269_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1270_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1271_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1272_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1273_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1274_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1275_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1276_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1277_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1278_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$1279_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$3144_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$3145_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$3889_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$3949_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$procmux$3950_CMP0 ($eq).
+Removed top 7 bits (of 8) from wire $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:215$ternary$842_Y.
+
+4.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \penrose_formal_top..
+Finding unused cells or wires in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal..
+Finding unused cells or wires in module \sg13cmos5l_lgcp_1..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~2 debug messages>
+
+4.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.11. Executing OPT pass (performing simple optimizations).
+
+4.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module penrose_formal_top.
+Optimizing module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Optimizing module sg13cmos5l_lgcp_1.
+
+4.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\penrose_formal_top'.
+Computing hashes of 22 cells of `\penrose_formal_top'.
+Finding duplicate cells in `\penrose_formal_top'.
+Finding identical cells in module `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 564 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 562 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 560 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Computing hashes of 559 cells of `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+Finding duplicate cells in `$paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\sg13cmos5l_lgcp_1'.
+Computing hashes of 2 cells of `\sg13cmos5l_lgcp_1'.
+Finding duplicate cells in `\sg13cmos5l_lgcp_1'.
+Removed a total of 5 cells.
+
+4.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \penrose_formal_top..
+Finding unused cells or wires in module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal..
+Finding unused cells or wires in module \sg13cmos5l_lgcp_1..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+4.11.4. Finished fast OPT passes.
+
+4.12. Executing SORT pass.
+
+4.13. Printing statistics.
+
+=== $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      551 wires
+     4036 wire bits
+       89 public wires
+     2481 public wire bits
+       14 ports
+      116 port bits
+      557 cells
+        1   $add
+        9   $and
+       28   $check
+       23   $dff
+       32   $dlatch
+       83   $eq
+        1   $gt
+        1   $le
+       75   $logic_and
+       17   $logic_not
+       12   $logic_or
+      228   $mux
+        2   $ne
+        2   $neg
+        4   $not
+       15   $or
+        9   $pmux
+        2   $reduce_bool
+        3   $reduce_or
+        7   $shift
+        2   $shiftx
+        1   $sub
+        2 submodules
+        2   sg13cmos5l_lgcp_1
+
+=== penrose_formal_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       25 wires
+      251 wire bits
+       15 public wires
+      120 public wire bits
+       21 cells
+        1   $add
+        7   $anyseq
+        2   $check
+        1   $eq
+        3   $ff
+        2   $logic_not
+        1   $lt
+        3   $mux
+        1   $ne
+        1 submodules
+        1   $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal
+
+=== sg13cmos5l_lgcp_1 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+        4 wire bits
+        4 public wires
+        4 public wire bits
+        3 ports
+        3 port bits
+        2 cells
+        1   $and
+        1   $dlatch
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      582 penrose_formal_top
+      557 $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal
+        2   sg13cmos5l_lgcp_1
+
+        +----------Count including submodules.
+        | 
+      584 wires
+     4295 wire bits
+      112 public wires
+     2609 public wire bits
+       20 ports
+      122 port bits
+        - memories
+        - memory bits
+        - processes
+      582 cells
+        2   $add
+       11   $and
+        7   $anyseq
+       30   $check
+       23   $dff
+       34   $dlatch
+       84   $eq
+        3   $ff
+        1   $gt
+        1   $le
+       75   $logic_and
+       19   $logic_not
+       12   $logic_or
+        1   $lt
+      231   $mux
+        3   $ne
+        2   $neg
+        4   $not
+       15   $or
+        9   $pmux
+        2   $reduce_bool
+        3   $reduce_or
+        7   $shift
+        2   $shiftx
+        1   $sub
+        1 submodules
+        1   $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal
+
+4.14. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal...
+Checking module penrose_formal_top...
+Checking module sg13cmos5l_lgcp_1...
+Found and reported 0 problems.
+
+5. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$b5b0fd55aab25bbd029baf080f07856df340ecc3\penrose_temporal.
+Deleting now unused module sg13cmos5l_lgcp_1.
+<suppressed ~3 debug messages>
+
+6. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7. Executing CLK2FFLOGIC pass (convert clocked FFs to generic $ff cells).
+
+7.1. Executing PEEPOPT pass (run peephole optimizers).
+replacing clock gate pattern in penrose_formal_top with ff: latch=$flatten\dut.\timer_gate.$auto$proc_dlatch.cc:691:proc_dlatch$4340, and=$flatten\dut.\timer_gate.$test/penrose_icg_sim.v:6$and$3
+replacing clock gate pattern in penrose_formal_top with ff: latch=$flatten\dut.\controller_gate.$auto$proc_dlatch.cc:691:proc_dlatch$4340, and=$flatten\dut.\controller_gate.$test/penrose_icg_sim.v:6$and$3
+Replacing penrose_formal_top.$auto$peepopt_formal_clockgateff.h:100:code_replace$4397 ($dff): CLK=\clk, D=\dut.run_controller, Q=$auto$peepopt_formal_clockgateff.h:99:code_replace$4396
+Replacing penrose_formal_top.$auto$peepopt_formal_clockgateff.h:100:code_replace$4395 ($dff): CLK=\clk, D=\dut.run_timer, Q=$auto$peepopt_formal_clockgateff.h:99:code_replace$4394
+Replacing penrose_formal_top.$flatten\dut.$procdff$4376 ($dff): CLK=\dut.timer_clk, D=$flatten\dut.$0\timer[15:0], Q=\dut.timer
+Replacing penrose_formal_top.$flatten\dut.$procdff$4365 ($dff): CLK=\dut.ctrl_clk, D=$flatten\dut.$0\tx[7:0], Q=\dut.tx
+Replacing penrose_formal_top.$flatten\dut.$procdff$4364 ($dff): CLK=\dut.ctrl_clk, D=$flatten\dut.$0\pc[4:0], Q=\dut.pc
+Replacing penrose_formal_top.$flatten\dut.$procdff$4363 ($dff): CLK=\dut.ctrl_clk, D=$flatten\dut.$0$lookahead\loaded$577[31:0]$588, Q=\dut.loaded
+Replacing penrose_formal_top.$flatten\dut.$procdff$4362 ($dff): CLK=\dut.ctrl_clk, D=$flatten\dut.$0\fault[0:0], Q=\dut.fault
+Replacing penrose_formal_top.$flatten\dut.$procdff$4361 ($dff): CLK=\dut.ctrl_clk, D=$flatten\dut.$0\done[0:0], Q=\dut.done
+Replacing penrose_formal_top.$flatten\dut.$procdff$4360 ($dff): CLK=\dut.ctrl_clk, D=$flatten\dut.$0\busy[0:0], Q=\dut.busy
+Replacing penrose_formal_top.$flatten\dut.$procdff$4359 ($dff): CLK=\dut.ctrl_clk, D=$flatten\dut.$0\rx[7:0], Q=\dut.rx
+Replacing penrose_formal_top.$flatten\dut.$procdff$4358 ($dff): CLK=\dut.ctrl_clk, D=$flatten\dut.$0$lookahead\oe$579[7:0]$590, Q=\dut.oe
+Replacing penrose_formal_top.$flatten\dut.$procdff$4357 ($dff): CLK=\dut.ctrl_clk, D=$flatten\dut.$0$lookahead\gpio$578[7:0]$589, Q=\dut.gpio
+Replacing penrose_formal_top.$flatten\dut.$procdff$4356 ($dff): CLK=\dut.clk, D=\dut.ref_fault, Q=$flatten\dut.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:259$530$0
+Replacing penrose_formal_top.$flatten\dut.$procdff$4355 ($dff): CLK=\dut.clk, D=\dut.ref_done, Q=$flatten\dut.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:258$529$0
+Replacing penrose_formal_top.$flatten\dut.$procdff$4354 ($dff): CLK=\dut.clk, D=\dut.ref_busy, Q=$flatten\dut.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:257$528$0
+Replacing penrose_formal_top.$flatten\dut.$procdff$4353 ($dff): CLK=\dut.clk, D=\dut.ref_oe, Q=$flatten\dut.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:256$527$0
+Replacing penrose_formal_top.$flatten\dut.$procdff$4352 ($dff): CLK=\dut.clk, D=\dut.ref_gpio, Q=$flatten\dut.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:255$526$0
+Replacing penrose_formal_top.$flatten\dut.$procdff$4351 ($dff): CLK=\dut.clk, D=\dut.ref_rx, Q=$flatten\dut.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:254$525$0
+Replacing penrose_formal_top.$flatten\dut.$procdff$4350 ($dff): CLK=\dut.clk, D=\dut.ref_tx, Q=$flatten\dut.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:253$524$0
+Replacing penrose_formal_top.$flatten\dut.$procdff$4349 ($dff): CLK=\dut.clk, D=\dut.ref_timer, Q=$flatten\dut.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:252$523$0
+Replacing penrose_formal_top.$flatten\dut.$procdff$4348 ($dff): CLK=\dut.clk, D=\dut.ref_pc, Q=$flatten\dut.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:251$522$0
+Replacing penrose_formal_top.$flatten\dut.$procdff$4347 ($dff): CLK=\dut.clk, D=\dut.ref_loaded, Q=$flatten\dut.$past$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:250$521$0
+Replacing penrose_formal_top.$flatten\dut.$procdff$4346 ($dff): CLK=\dut.clk, D=1'1, Q=\dut.ref_past_valid
+Replacing penrose_formal_top.$flatten\dut.$procdff$4345 ($dff): CLK=\dut.clk, D=$flatten\dut.$0\sync_inputs.pin_sync[7:0], Q=\dut.sync_inputs.pin_sync
+Replacing penrose_formal_top.$flatten\dut.$procdff$4344 ($dff): CLK=\dut.clk, D=$flatten\dut.$0\sync_inputs.meta[7:0], Q=\dut.sync_inputs.meta
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4329 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$987_Y, D=\dut.cfg, Q=\dut.mem[0]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4318 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$995_Y, D=\dut.cfg, Q=\dut.mem[1]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4307 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1003_Y, D=\dut.cfg, Q=\dut.mem[2]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4296 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1011_Y, D=\dut.cfg, Q=\dut.mem[3]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4285 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1019_Y, D=\dut.cfg, Q=\dut.mem[4]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4274 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1027_Y, D=\dut.cfg, Q=\dut.mem[5]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4263 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1035_Y, D=\dut.cfg, Q=\dut.mem[6]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4252 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1043_Y, D=\dut.cfg, Q=\dut.mem[7]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4241 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1051_Y, D=\dut.cfg, Q=\dut.mem[8]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4230 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1059_Y, D=\dut.cfg, Q=\dut.mem[9]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4219 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1067_Y, D=\dut.cfg, Q=\dut.mem[10]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4208 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1075_Y, D=\dut.cfg, Q=\dut.mem[11]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4197 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1083_Y, D=\dut.cfg, Q=\dut.mem[12]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4186 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1091_Y, D=\dut.cfg, Q=\dut.mem[13]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4175 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1099_Y, D=\dut.cfg, Q=\dut.mem[14]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4164 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1107_Y, D=\dut.cfg, Q=\dut.mem[15]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4153 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1115_Y, D=\dut.cfg, Q=\dut.mem[16]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4142 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1123_Y, D=\dut.cfg, Q=\dut.mem[17]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4131 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1131_Y, D=\dut.cfg, Q=\dut.mem[18]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4120 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1139_Y, D=\dut.cfg, Q=\dut.mem[19]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4109 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1147_Y, D=\dut.cfg, Q=\dut.mem[20]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4098 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1155_Y, D=\dut.cfg, Q=\dut.mem[21]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4087 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1163_Y, D=\dut.cfg, Q=\dut.mem[22]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4076 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1171_Y, D=\dut.cfg, Q=\dut.mem[23]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4065 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1179_Y, D=\dut.cfg, Q=\dut.mem[24]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4054 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1187_Y, D=\dut.cfg, Q=\dut.mem[25]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4043 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1195_Y, D=\dut.cfg, Q=\dut.mem[26]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4032 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1203_Y, D=\dut.cfg, Q=\dut.mem[27]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4021 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1211_Y, D=\dut.cfg, Q=\dut.mem[28]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$4010 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1219_Y, D=\dut.cfg, Q=\dut.mem[29]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$3999 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1227_Y, D=\dut.cfg, Q=\dut.mem[30]
+Replacing penrose_formal_top.$flatten\dut.$auto$proc_dlatch.cc:691:proc_dlatch$3988 ($dlatch): EN=$flatten\dut.$/var/folders/5f/1lx5_smj1xj2m2fmhyhhy7bh0000gn/T/tmp.NiVQYRHcGe/core_with_properties.sv:29$logic_and$1235_Y, D=\dut.cfg, Q=\dut.mem[31]
+Replacing penrose_formal_top.$flatten\dut.\timer_gate.$auto$proc_dlatch.cc:691:proc_dlatch$4340 ($dlatch): EN=\dut.timer_gate.CLK, D=\dut.timer_gate.GATE, Q=\dut.timer_gate.held
+Replacing penrose_formal_top.$flatten\dut.\controller_gate.$auto$proc_dlatch.cc:691:proc_dlatch$4340 ($dlatch): EN=\dut.controller_gate.CLK, D=\dut.controller_gate.GATE, Q=\dut.controller_gate.held
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module penrose_formal_top.
+<suppressed ~31 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\penrose_formal_top'.
+Computing hashes of 1034 cells of `\penrose_formal_top'.
+Finding duplicate cells in `\penrose_formal_top'.
+Computing hashes of 894 cells of `\penrose_formal_top'.
+Finding duplicate cells in `\penrose_formal_top'.
+Computing hashes of 843 cells of `\penrose_formal_top'.
+Finding duplicate cells in `\penrose_formal_top'.
+Computing hashes of 817 cells of `\penrose_formal_top'.
+Finding duplicate cells in `\penrose_formal_top'.
+<suppressed ~651 debug messages>
+Removed a total of 217 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \penrose_formal_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~453 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \penrose_formal_top.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\penrose_formal_top'.
+Computing hashes of 817 cells of `\penrose_formal_top'.
+Finding duplicate cells in `\penrose_formal_top'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \penrose_formal_top..
+Removed 41 unused cells and 347 unused wires.
+<suppressed ~42 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module penrose_formal_top.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \penrose_formal_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~453 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \penrose_formal_top.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\penrose_formal_top'.
+Computing hashes of 775 cells of `\penrose_formal_top'.
+Finding duplicate cells in `\penrose_formal_top'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \penrose_formal_top..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module penrose_formal_top.
+
+8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing SMT2 backend.
+
+9.1. Executing BMUXMAP pass.
+
+9.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module penrose_formal_top.
