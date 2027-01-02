@@ -1,0 +1,23 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_composite_tx COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/study/PENROSE-X/.venv/bin/python3.14
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798867245
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_composite_tx.concurrent_uart_spi_transmit (1/1)
+4563520.00ns INFO     cocotb.tb                          COMPOSITION,2048,169984,16384,28,28
+4563520.00ns INFO     cocotb.regression                  test_composite_tx.concurrent_uart_spi_transmit passed
+4563520.00ns INFO     cocotb.regression                  ********************************************************************************************************
+                                                        ** TEST                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************
+                                                        ** test_composite_tx.concurrent_uart_spi_transmit   PASS     4563520.00          42.28     107946.39  **
+                                                        ********************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                              4563520.00          42.28     107945.00  **
+                                                        ********************************************************************************************************
+FST info: dumpfile tb.fst opened for output.

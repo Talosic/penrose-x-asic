@@ -1,0 +1,6 @@
+bit_period_cycles,payloads,logical_bit_rate_bps,load_cycles,first_pin_min_cycles,first_pin_max_cycles,transaction_min_cycles,transaction_max_cycles
+1,256,50000000.000000,1045,17,17,28,28
+2,256,25000000.000000,1045,17,17,38,38
+4,256,12500000.000000,1045,17,17,58,58
+8,256,6250000.000000,1045,17,17,98,98
+16,256,3125000.000000,1045,17,17,178,178

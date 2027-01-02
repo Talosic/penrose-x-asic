@@ -1,0 +1,135 @@
+{
+  "hardware_revision": "d5ceec48702d57276a80c79f6d7bddf5ab4cc184",
+  "checkout": "09661f3c411ff6a4ff054d28574a06039806a2e2",
+  "global_steps": 40,
+  "timeout_seconds_per_command": 180,
+  "files": {
+    "src/penrose_core.v": "dac5e906768fdeec2ed925f7d41750853d8665a7746b6957297551acc468dd65",
+    "formal/penrose_isa_properties.sv": "c5a20695261ffc4ba397146a64127345607241b3d4537364ca011fcbb7eda0c1",
+    "formal/penrose_formal_top.sv": "48b740707b8358a33bfe9895e9d3fe3f15761f8286d5585947fb62c588f4e75e",
+    "test/penrose_icg_sim.v": "e7821fed21609c45f5679938dc2a28993804f28264ce18a744656c86874946e7",
+    "test/run_mutation_audit.py": "bd94929046949f3b947650af31d391f48fe612d39bcbcbe6149d14b3fabc282d"
+  },
+  "mutations": [
+    {
+      "name": "timer_off_by_one",
+      "before": "timer<=duration;",
+      "after": "timer<=duration+1'b1;",
+      "sha256": "8ef32b97cec594257839fe7a27b226844884fd6eafb50f066b93609fe461a678"
+    },
+    {
+      "name": "timer_decrement_two",
+      "before": "timer<=timer-1'b1;",
+      "after": "timer<=timer-2'd2;",
+      "sha256": "2c5941488139556fd84d4d82536d2cccbc53ce36d7f7d21b48cf0fe6db6febe2"
+    },
+    {
+      "name": "gpio_mask_ignored",
+      "before": "gpio<=(gpio & ~gm)|(gv & gm);",
+      "after": "gpio<=gv;",
+      "sha256": "64faed5382f6d6be6d42a2903ad6b0694fc6864d29604b38e46f409610409f54"
+    },
+    {
+      "name": "oe_mask_ignored",
+      "before": "oe<=(oe & ~em)|(ev & em);",
+      "after": "oe<=ev;",
+      "sha256": "23ef046cafcb0ad66a5bf3913d3748efa014e63967dcaa9738416b3f4b1248a5"
+    },
+    {
+      "name": "tx_lsb_wrong_end",
+      "before": "gpio[pin]<=tx[0];",
+      "after": "gpio[pin]<=tx[7];",
+      "sha256": "bd55c790ad4c62b886753b7c533a9724524cd6249b5a870daf93639ce7e80b79"
+    },
+    {
+      "name": "tx_msb_wrong_end",
+      "before": "gpio[pin]<=tx[7];",
+      "after": "gpio[pin]<=tx[0];",
+      "sha256": "3f1d519c146097144a90ee4309ed8bf7f8ad2e8120ee29ac5ae23b8cc52e1f88"
+    },
+    {
+      "name": "tx_lsb_no_advance",
+      "before": "TX_LSB: begin gpio[pin]<=tx[0];tx<={1'b0,tx[7:1]};end",
+      "after": "TX_LSB: begin gpio[pin]<=tx[0];tx<=tx;end",
+      "sha256": "8354fc13ea398151d9fd15b7da7910f8e9aa0c1ab7544766a8ec9992dc0254b4"
+    },
+    {
+      "name": "rx_lsb_wrong_order",
+      "before": "RX_LSB: rx<={p,rx[7:1]};",
+      "after": "RX_LSB: rx<={rx[6:0],p};",
+      "sha256": "5994aaf2627b9a4cdbc07d0b38a2f76cd16a03581371e45ff27a49f79529460e"
+    },
+    {
+      "name": "rx_msb_wrong_order",
+      "before": "RX_MSB: rx<={rx[6:0],p};",
+      "after": "RX_MSB: rx<={p,rx[7:1]};",
+      "sha256": "4938efc53c98bcf5a5e27a17cfeae6e15d103cb3476169b1b4f6c99621abe9ed"
+    },
+    {
+      "name": "branch_pin_reversed",
+      "before": "BRANCH_H: if(!p)",
+      "after": "BRANCH_H: if(p)",
+      "sha256": "6ef6f40a3514851bf2e787b5a43ca00677e2854a68a7b7da96197355f8fc9f60"
+    },
+    {
+      "name": "branch_rx_reversed",
+      "before": "BRANCH_RX: if(!rx[0])",
+      "after": "BRANCH_RX: if(rx[0])",
+      "sha256": "d919c441da9ec33f82f9b2d73357135956e52cc1c2ae1b702269ec95bbf127a0"
+    },
+    {
+      "name": "open_drain_wrong_polarity",
+      "before": "oe[pin]<=!tx[7];",
+      "after": "oe[pin]<=tx[7];",
+      "sha256": "7bc449a03d0a78c4f215205277b5e19fa5d5b7d870e7ff6ef83e0b72df3a8f33"
+    },
+    {
+      "name": "open_drain_drives_high",
+      "before": "OD_MSB: begin gpio[pin]<=0;",
+      "after": "OD_MSB: begin gpio[pin]<=1;",
+      "sha256": "089cdc736828ce42c586ab3042f95ea325f81db900d9a8dd217040d6edc27de9"
+    },
+    {
+      "name": "halt_no_completion",
+      "before": "HALT: begin busy<=0;done<=1;end",
+      "after": "HALT: begin busy<=0;done<=0;end",
+      "sha256": "0a7f33b6e7b09bfb894a42e4a9b48a137f10d35d81a23333e7bfe6f3b4fb1e4e"
+    },
+    {
+      "name": "fault_retains_oe",
+      "before": "busy<=0;fault<=1;oe<=0;",
+      "after": "busy<=0;fault<=1;oe<=oe;",
+      "sha256": "c5251185e059e6fc60db8dfc66a395334af3fda67c19d8f8ea4f2ee4f4b720e1"
+    },
+    {
+      "name": "unloaded_descriptor_accepted",
+      "before": "if(!loaded[pc] || d[63:60]!=0 || op>OD_LSB)",
+      "after": "if(d[63:60]!=0 || op>OD_LSB)",
+      "sha256": "979da1c9bc37066b51f96f67b8221ceae8d0035aec632cea38f51540e5d8e64d"
+    },
+    {
+      "name": "wrong_program_counter",
+      "before": "pc<=target;",
+      "after": "pc<=pc+1'b1;",
+      "sha256": "2b875e3cfcb4491a5b7845288884acfe922952152c254697876b4c42a8202c29"
+    },
+    {
+      "name": "wait_high_polarity",
+      "before": "wire ready_descriptor = (op!=WAIT_H || p)",
+      "after": "wire ready_descriptor = (op!=WAIT_H || !p)",
+      "sha256": "d677ad9a94873a378d4e884d18df58df558caf61930fe5562498ade762d1ffba"
+    },
+    {
+      "name": "start_does_not_clear_rx",
+      "before": "tx<=tx_data;rx<=0;",
+      "after": "tx<=tx_data;rx<=rx;",
+      "sha256": "6629a7db04771efb32d9bbe02d223b902147e68bae7c5bdecddb8c8ab176443c"
+    },
+    {
+      "name": "loaded_bitmap_wrong_word",
+      "before": "if(write_ok) loaded[addr]<=1;",
+      "after": "if(write_ok) loaded[addr^5'd1]<=1;",
+      "sha256": "e77412e1d36e1cbe46273dfda136d0cc2871c253b6a33146fd06d94b9e9045ec"
+    }
+  ]
+}

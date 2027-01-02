@@ -1,0 +1,32 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assumptions in step 0..
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  Checking assumptions in step 1..
+##   0:00:00  Checking assertions in step 1..
+##   0:00:00  Checking assumptions in step 2..
+##   0:00:00  Checking assertions in step 2..
+##   0:00:00  Checking assumptions in step 3..
+##   0:00:00  Checking assertions in step 3..
+##   0:00:00  Checking assumptions in step 4..
+##   0:00:00  Checking assertions in step 4..
+##   0:00:00  Checking assumptions in step 5..
+##   0:00:00  Checking assertions in step 5..
+##   0:00:00  Checking assumptions in step 6..
+##   0:00:00  Checking assertions in step 6..
+##   0:00:00  Checking assumptions in step 7..
+##   0:00:00  Checking assertions in step 7..
+##   0:00:00  Checking assumptions in step 8..
+##   0:00:00  Checking assertions in step 8..
+##   0:00:00  Checking assumptions in step 9..
+##   0:00:00  Checking assertions in step 9..
+##   0:00:00  Checking assumptions in step 10..
+##   0:00:00  Checking assertions in step 10..
+##   0:00:00  Checking assumptions in step 11..
+##   0:00:00  Checking assertions in step 11..
+##   0:00:01  BMC failed!
+##   0:00:01  Assert failed in penrose_formal_top: core.sv:254.9-254.41 ($flatten/dut.$core.sv:254$assert$970)
+##   0:00:01  Assert failed in penrose_formal_top: core.sv:253.9-253.35 ($flatten/dut.$core.sv:253$assert$968)
+##   0:00:01  Assert failed in penrose_formal_top: core.sv:250.9-250.35 ($flatten/dut.$core.sv:250$assert$962)
+##   0:00:01  Assert failed in penrose_formal_top: core.sv:249.9-249.39 ($flatten/dut.$core.sv:249$assert$960)
+##   0:00:01  Writing trace to VCD file: counterexample.vcd
+##   0:00:01  Status: FAILED

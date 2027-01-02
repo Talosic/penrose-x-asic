@@ -1,0 +1,44 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_performance_envelope COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/study/PENROSE-X/.venv/bin/python3.14
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798867118
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/study/PENROSE-X/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_performance_envelope.host_load_scaling (1/3)
+  2020.00ns INFO     cocotb.tb                          PERF,HOST_LOAD,1,19,95
+  6300.00ns INFO     cocotb.tb                          PERF,HOST_LOAD,2,38,190
+ 22000.00ns INFO     cocotb.tb                          PERF,HOST_LOAD,8,152,760
+ 53020.00ns INFO     cocotb.tb                          PERF,HOST_LOAD,16,304,1520
+114600.00ns INFO     cocotb.tb                          PERF,HOST_LOAD,32,608,3040
+115580.00ns INFO     cocotb.regression                  test_performance_envelope.host_load_scaling passed
+115580.00ns INFO     cocotb.regression                  running test_performance_envelope.continuous_digital_toggle (2/3)
+121340.00ns INFO     cocotb.tb                          PERF,TOGGLE,1,75,25000000.000000
+128480.00ns INFO     cocotb.tb                          PERF,TOGGLE,2,70,12500000.000000
+138260.00ns INFO     cocotb.tb                          PERF,TOGGLE,4,68,6250000.000000
+153320.00ns INFO     cocotb.tb                          PERF,TOGGLE,8,67,3125000.000000
+178940.00ns INFO     cocotb.tb                          PERF,TOGGLE,16,66,1562500.000000
+267920.00ns INFO     cocotb.tb                          PERF,TOGGLE,64,66,390625.000000
+267980.00ns INFO     cocotb.regression                  test_performance_envelope.continuous_digital_toggle passed
+267980.00ns INFO     cocotb.regression                  running test_performance_envelope.uart_tx_rate_sweep (3/3)
+432360.00ns INFO     cocotb.tb                          PERF,UART_TX,1,256,50000000.000000,1045,17,17,28,28
+647940.00ns INFO     cocotb.tb                          PERF,UART_TX,2,256,25000000.000000,1045,17,17,38,38
+965920.00ns INFO     cocotb.tb                          PERF,UART_TX,4,256,12500000.000000,1045,17,17,58,58
+1488700.00ns INFO     cocotb.tb                          PERF,UART_TX,8,256,6250000.000000,1045,17,17,98,98
+2421080.00ns INFO     cocotb.tb                          PERF,UART_TX,16,256,3125000.000000,1045,17,17,178,178
+2421080.00ns INFO     cocotb.regression                  test_performance_envelope.uart_tx_rate_sweep passed
+2421080.00ns INFO     cocotb.regression                  *************************************************************************************************************
+                                                        ** TEST                                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************************
+                                                        ** test_performance_envelope.host_load_scaling           PASS      115580.00           0.58     200289.37  **
+                                                        ** test_performance_envelope.continuous_digital_toggle   PASS      152400.00           0.62     245985.09  **
+                                                        ** test_performance_envelope.uart_tx_rate_sweep          PASS     2153100.00          18.52     116283.23  **
+                                                        *************************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                                   2421080.00          19.71     122812.74  **
+                                                        *************************************************************************************************************
+FST info: dumpfile tb.fst opened for output.
