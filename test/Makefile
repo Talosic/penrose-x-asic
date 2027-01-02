@@ -47,4 +47,10 @@ TOPLEVEL = tb
 COCOTB_TEST_MODULES = test,test_extension,test_protocol_stretch
 
 # include cocotb's make rules to take care of the simulator setup
+
+# IHP SRAM functional simulation models.
+COMPILE_ARGS += -DFUNCTIONAL
+VERILOG_SOURCES += $(PWD)/models/RM_IHPSG13_1P_64x64_c2_bm_bist.v
+VERILOG_SOURCES += $(PWD)/models/RM_IHPSG13_1P_core_behavioral_bm_bist.v
+
 include $(shell cocotb-config --makefiles)/Makefile.sim

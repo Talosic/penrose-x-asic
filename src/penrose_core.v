@@ -4,7 +4,7 @@ module penrose_temporal #(parameter LATCH=0, parameter SYNC=0)(
  input wire clk,rst_n,wr,input wire [4:0] addr,input wire [63:0] cfg,
  input wire start,input wire [7:0] tx_data,pins,
  output reg [7:0] gpio,oe,rx,output reg busy,done,fault);
- 
+
 wire ctrl_clk;
 
 wire run_controller;
@@ -15,25 +15,41 @@ sg13cmos5l_lgcp_1 controller_gate (
     .GCLK(ctrl_clk)
 );
 
-reg [63:0] mem[0:31];
+
 
  reg [31:0] loaded;
  reg [4:0] pc;
  reg [15:0] timer;
  reg [7:0] tx;
  wire write_ok = rst_n && wr && !busy;
- generate if (LATCH) begin: lm
-  genvar i;
-  for(i=0;i<32;i=i+1) begin: word
-   /* verilator lint_off LATCH */
-always @* if (!clk && rst_n && wr && !busy && addr==i) mem[i]=cfg;
-/* verilator lint_on LATCH */
-  end
- end else begin: fm
-  wire config_clk;
-  sg13cmos5l_lgcp_1 configuration_gate(.CLK(clk),.GATE(write_ok),.GCLK(config_clk));
-  always @(posedge config_clk) if(write_ok) mem[addr]<=cfg;
- end endgenerate
+
+ wire [63:0] d;
+
+ wire memory_read = rst_n && busy && timer == 0;
+
+ wire [5:0] memory_addr =
+     write_ok ? {1'b0, addr} : {1'b0, pc};
+
+ RM_IHPSG13_1P_64x64_c2_bm_bist descriptor_memory (
+     .A_CLK(~clk),
+     .A_MEN(write_ok || memory_read),
+     .A_WEN(write_ok),
+     .A_REN(memory_read && !write_ok),
+     .A_ADDR(memory_addr),
+     .A_DIN(cfg),
+     .A_DLY(1'b1),
+     .A_DOUT(d),
+     .A_BM(64'hffffffffffffffff),
+     .A_BIST_CLK(1'b0),
+     .A_BIST_EN(1'b0),
+     .A_BIST_MEN(1'b0),
+     .A_BIST_WEN(1'b0),
+     .A_BIST_REN(1'b0),
+     .A_BIST_ADDR(6'b0),
+     .A_BIST_DIN(64'b0),
+     .A_BIST_BM(64'b0)
+ );
+
  wire [7:0] sampled;
  generate if(SYNC) begin: sync_inputs
   reg [7:0] meta,pin_sync;
@@ -43,7 +59,7 @@ always @* if (!clk && rst_n && wr && !busy && addr==i) mem[i]=cfg;
  end else begin: direct_inputs
   assign sampled=pins;
  end endgenerate
- wire [63:0] d=mem[pc];
+
  wire [15:0] duration=d[15:0];
  wire [7:0] gv=d[23:16],gm=d[31:24],ev=d[39:32],em=d[47:40];
  wire [2:0] pin=d[50:48];
@@ -83,7 +99,7 @@ always @* if (!clk && rst_n && wr && !busy && addr==i) mem[i]=cfg;
     end else if((op!=WAIT_H || p) && (op!=WAIT_L || !p)) begin
      gpio<=(gpio & ~gm)|(gv & gm);
      oe<=(oe & ~em)|(ev & em);
-     
+
      pc<=target;
      case(op)
       BRANCH_H: if(!p) pc<=pc+1'b1;
